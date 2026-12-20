@@ -171,3 +171,36 @@ h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font
 .badge{transition:transform .35s cubic-bezier(.2,.8,.25,1.4)}
 .dossier:hover .badge{transform:scale(1.18) rotate(8deg)}
 @media(max-width:900px){.theme-btn{width:44px;height:44px}.header-actions{right:14px;gap:10px}.menu-plein nav:not(.menu-categories) a{font-size:42px}}
+
+/* Croquis 12h47 : dossiers Apple gauche, salamandre centre, qui je suis droite */
+.ouverture.croquis{display:grid;grid-template-columns:240px 1fr 320px;align-items:center;gap:32px;padding:130px 60px 110px;overflow:visible}
+.ouverture.croquis::before{display:none}
+.dossiers-gauche{display:flex;flex-direction:column;gap:26px;align-self:start;padding-top:10px;z-index:2}
+.dossier-apple{display:flex;flex-direction:column;align-items:center;gap:8px;width:150px;text-align:center;transition:transform .35s cubic-bezier(.2,.8,.25,1.2)}
+.dossier-apple:hover,.dossier-apple:focus-visible{transform:translateY(-6px)}
+.folder-icon{position:relative;width:104px;height:78px;display:block;filter:drop-shadow(0 10px 16px var(--shadow));transition:transform .35s ease}
+.dossier-apple:hover .folder-icon{transform:perspective(400px) rotateX(-8deg) scale(1.05)}
+.folder-tab{position:absolute;left:4px;top:0;width:46px;height:18px;border-radius:8px 12px 0 0;background:linear-gradient(180deg,#F08390,#D61B3D)}
+.folder-body{position:absolute;left:0;right:0;top:14px;bottom:0;border-radius:10px;background:linear-gradient(180deg,#F6A9B4 0%,#E85D78 55%,#D61B3D 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -12px 20px rgba(143,50,50,.28);transform-origin:bottom;transition:transform .35s ease}
+.dossier-apple:hover .folder-body{transform:perspective(400px) rotateX(10deg)}
+:root[data-theme="dark"] .folder-body{background:linear-gradient(180deg,#8F3232,#D61B3D)}
+.folder-label{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:15px;font-weight:600;line-height:1.25}
+.salamandre-centre{height:min(62vh,610px);background-image:var(--salamandre);background-size:contain;background-position:center;background-repeat:no-repeat;transition:filter .35s ease}
+:root[data-theme="dark"] .salamandre-centre{filter:invert(1) brightness(1.05)}
+.qui-je-suis{align-self:start;padding-top:6px;z-index:2}
+.photo-cercle{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F08390,#8F3232);color:#fff;font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:700;box-shadow:0 14px 30px var(--shadow);border:4px solid var(--surface)}
+.photo-note{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:var(--gray);margin:10px 0 26px;text-transform:uppercase;letter-spacing:.08em}
+.qui-je-suis h1{font-size:42px;margin:0 0 16px}
+.qui-je-suis .nom{font-family:"Clash Display","Sora",sans-serif;font-size:26px;font-weight:700;line-height:1.15}
+.qui-je-suis .marque{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.05;color:var(--accent);margin:4px 0 14px}
+.qui-je-suis .marque .aa{color:var(--ink)}
+.qui-je-suis p{font-size:18px;max-width:300px}
+@media(max-width:1100px){.ouverture.croquis{grid-template-columns:190px 1fr 270px;padding:120px 32px 110px;gap:20px}.dossier-apple{width:130px}}
+@media(max-width:900px){
+ .ouverture.croquis{display:flex;flex-direction:column;align-items:center;text-align:center;padding:120px 24px 110px;min-height:100svh}
+ .dossiers-gauche{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px;order:2}
+ .dossier-apple{width:104px}.folder-icon{width:84px;height:64px}
+ .salamandre-centre{order:1;width:100%;height:340px}
+ .qui-je-suis{order:3;display:flex;flex-direction:column;align-items:center}
+ .qui-je-suis p{max-width:340px}
+}

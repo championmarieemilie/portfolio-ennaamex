@@ -28,12 +28,27 @@ function grilleDossiers(){
       <span class="pile">${imgs.map(k=>`<img src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${c.projets.length}</span></span>
       <span class="label">${c.titre}</span></a>`}).join('')}</div>`;
 }
+const dossierApple=(href,label)=>`<a class="dossier-apple" href="${href}" aria-label="Ouvrir ${label}">
+  <span class="folder-icon" aria-hidden="true"><span class="folder-tab"></span><span class="folder-body"></span></span>
+  <span class="folder-label">${label}</span></a>`;
 function pageHome(){
   main.innerHTML=`
-    <section class="ouverture apparait" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="--salamandre:url('${img('salamandre')}')">
-      <div class="ouverture-texte"><p class="nom">Marie-Emilie Champion</p>
-      <p class="marque">Enn<span class="aa">aa</span>mex</p>
-      <p class="etoile" aria-hidden="true">✦</p></div>
+    <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
+      <nav class="dossiers-gauche" aria-label="Dossiers projets">
+        ${dossierApple('#/categorie/preferes','Dernier projet')}
+        ${dossierApple('#/categorie/web','Web')}
+        ${dossierApple('#/categorie/print','Print')}
+        ${dossierApple('#/a-propos','Identité visuelle')}
+      </nav>
+      <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="--salamandre:url('${img('salamandre')}')"></div>
+      <aside class="qui-je-suis">
+        <div class="photo-cercle" role="img" aria-label="Photo d'Ennaamex à venir"><span>aa</span></div>
+        <p class="photo-note">Photo à venir</p>
+        <h1>Qui je suis</h1>
+        <p class="nom">Marie-Emilie Champion</p>
+        <p class="marque">Enn<span class="aa">aa</span>mex</p>
+        <p>Designer graphique et chargée de communication. Annecy, bientôt Lyon. <span class="etoile" aria-hidden="true">✦</span></p>
+      </aside>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>
     <section class="section-foldex" aria-label="Réalisations par catégorie">
