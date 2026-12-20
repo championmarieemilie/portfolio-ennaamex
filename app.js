@@ -183,7 +183,6 @@ const themeBtn=document.getElementById('theme-btn');
 function appliquerTheme(t){
   document.documentElement.dataset.theme=t;
   const sombre=t==='dark';
-  themeBtn.querySelector('.theme-icone').textContent=sombre?'☀':'☾';
   themeBtn.setAttribute('aria-label',sombre?'Passer en mode clair':'Passer en mode sombre');
   themeBtn.setAttribute('aria-pressed',String(sombre));
 }

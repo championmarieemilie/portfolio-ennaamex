@@ -134,3 +134,40 @@ h1,h2,h3,.logo,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"C
 .nav-centre a,.menu-btn,.btn-contact,.pills a,.tag,.filtres button,button.envoyer,.contexte,.rail-foot,.footer-simple nav,.footer-main .bas nav,.badge{font-family:"Geist Mono",ui-monospace,monospace}
 
 @media(max-width:1200px) and (min-width:901px){.ouverture::before{background-size:min(520px,50vw) auto;background-position:44vw center}.ouverture-texte{left:60px}}
+
+
+/* Corrections 12h45 : typo menu, lune/soleil visible, survols nets */
+/* Grands liens du menu plein écran et titres : Clash Display, comme la capture */
+.menu-plein nav:not(.menu-categories) a{font-family:"Clash Display","Sora",sans-serif;font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-transform:uppercase;transition:color .3s ease,transform .35s cubic-bezier(.2,.8,.25,1.2),letter-spacing .35s ease}
+.menu-plein nav:not(.menu-categories) a:hover,.menu-plein nav:not(.menu-categories) a:focus-visible{color:var(--accent);transform:translateX(10px) scale(1.03);letter-spacing:-.015em}
+h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font-family:"Clash Display","Sora",sans-serif}
+/* Choix / catégories : Geist Mono */
+.menu-plein .menu-categories a,.pills a,.filtres button{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-weight:500}
+.menu-plein .menu-categories a:hover,.pills a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 22px var(--shadow)}
+/* Bouton lune / soleil : bien visible, zone cliquable 44px */
+.header-actions{display:flex;align-items:center;gap:14px;z-index:60}
+.theme-btn{width:44px;height:44px;min-width:44px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;opacity:1;visibility:visible;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .35s cubic-bezier(.2,.8,.25,1.2)}
+.theme-btn svg{width:28px;height:28px;display:block}
+.theme-btn .icone-soleil{display:none}
+:root[data-theme="dark"] .theme-btn .icone-lune{display:none}
+:root[data-theme="dark"] .theme-btn .icone-soleil{display:block}
+.theme-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-2px) rotate(-10deg) scale(1.06)}
+:root[data-theme="dark"] .theme-btn{border-color:var(--ink);background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] .theme-btn:hover{background:var(--accent);border-color:var(--accent);color:#12060A}
+/* Nav : soulignement animé visible */
+.nav-centre a,.menu-btn{position:relative;transition:color .3s ease,transform .3s ease}
+.nav-centre a::after,.menu-btn::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.nav-centre a:hover,.menu-btn:hover{color:var(--accent);transform:translateY(-2px)}
+.nav-centre a:hover::after,.nav-centre a.actif::after,.menu-btn:hover::after{transform:scaleX(1)}
+/* Call to action : flèche qui glisse visiblement vers la droite */
+.phrase{overflow:hidden;transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease}
+.phrase .fleche{display:inline-block;font-size:16px;transition:transform .45s cubic-bezier(.2,.8,.25,1.4)}
+.phrase:hover{background:#8F3232;border-color:#8F3232;color:#fff;transform:translateX(-50%) translateY(-3px);box-shadow:0 14px 30px rgba(143,50,50,.28)}
+.phrase:hover .fleche{transform:translateX(14px) scale(1.25)}
+:root[data-theme="dark"] .phrase:hover{background:var(--accent);border-color:var(--accent);color:#12060A}
+/* Dossiers et labels */
+.dossier .label{transition:color .3s ease,transform .35s ease}
+.dossier:hover .label,.dossier:focus-visible .label{color:var(--accent);transform:translateY(4px)}
+.badge{transition:transform .35s cubic-bezier(.2,.8,.25,1.4)}
+.dossier:hover .badge{transform:scale(1.18) rotate(8deg)}
+@media(max-width:900px){.theme-btn{width:44px;height:44px}.header-actions{right:14px;gap:10px}.menu-plein nav:not(.menu-categories) a{font-size:42px}}
