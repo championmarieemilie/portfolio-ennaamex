@@ -1,12 +1,12 @@
-:root{--bg:#EDEAE0;--ink:#121212;--accent:#D61B3D;--gray:#6f6c63;--line:#d8d4c6;--rail:340px}
+:root{--bg:#FFFDFA;--ink:#121212;--accent:#D61B3D;--gray:#6f6c63;--line:#d8d4c6;--rail:340px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Sora","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;
-background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;min-height:100vh;overflow-x:clip}
+min-height:100vh;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:10px 16px;z-index:99;border-radius:99px}
-/* Header fixe transparent : le fond beige quadrillé traverse, aucun fond blanc */
+/* Header fixe transparent sur fond blanc cassé #FFFDFA */
 .header{position:fixed;inset:0 0 auto 0;height:100px;display:flex;align-items:center;z-index:50;background:transparent}
 .logo{position:absolute;left:60px;display:block;line-height:0}
 .logo img{width:56px;height:80px;display:block}
@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 .menu-btn{position:absolute;right:30px;font-family:"Geist Mono",ui-monospace,monospace;font-size:17px;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 2px}
 .menu-btn:hover{color:var(--accent)}
 .menu-plein{position:fixed;inset:100px 0 0 0;z-index:45;background:var(--bg);
-background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;
+
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center}
 .menu-plein[hidden]{display:none}
 body.menu-ouvert{overflow:hidden}
