@@ -60,8 +60,8 @@ h3{font-size:19px;letter-spacing:-.01em}
 .ouverture::before{content:"";position:absolute;inset:0;background-image:var(--salamandre);background-size:min(610px,42.4vw) auto;background-position:25.7vw center;background-repeat:no-repeat;transition:filter .35s ease}
 :root[data-theme="dark"] .ouverture::before{filter:invert(1) brightness(1.05)}
 .ouverture-texte{position:absolute;left:123px;top:50%;transform:translateY(-58%);max-width:320px;z-index:2}
-.ouverture .nom{font-size:28px;font-weight:700}
-.ouverture .marque{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1.05;color:var(--accent)}
+.ouverture .nom{font-size:28px;font-weight:600}
+.ouverture .marque{font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--accent)}
 .ouverture .marque .aa{color:var(--ink)}
 .ouverture .metier{font-size:20px;font-weight:600;margin-top:14px;max-width:300px}
 .ouverture .etoile{font-size:26px;margin-top:16px}
@@ -80,7 +80,7 @@ h3{font-size:19px;letter-spacing:-.01em}
 .dossier:hover .pile img:nth-child(1),.dossier:focus-visible .pile img:nth-child(1){transform:rotate(-9deg) translateX(-62px) translateY(4px)}
 .dossier:hover .pile img:nth-child(2),.dossier:focus-visible .pile img:nth-child(2){transform:rotate(8deg) translateX(62px) translateY(4px)}
 .dossier:hover .pile img:nth-child(3){transform:rotate(-1.5deg) translateY(-8px)}
-.badge{position:absolute;top:-16px;right:-16px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:16px;z-index:2}
+.badge{position:absolute;top:-16px;right:-16px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:16px;z-index:2}
 .dossier .label{display:block;margin-top:30px;font-size:20px;font-weight:600;transition:color .35s ease}
 .dossier:hover .label{color:var(--accent)}
 /* Cartes projet */
@@ -91,7 +91,7 @@ h3{font-size:19px;letter-spacing:-.01em}
 .carte img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:4px solid var(--surface);box-shadow:0 6px 18px var(--shadow)}
 .carte h3{margin:16px 0 6px}
 .carte p{color:var(--gray);font-size:16px}
-.contexte{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.contexte{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .exemple{display:inline-block;background:#fff3d6;border:1px dashed #c49a12;color:#7a5c00;border-radius:8px;padding:4px 10px;font-size:13px;margin-top:8px}
 /* À propos / contact */
 .texte{max-width:640px}.texte p{margin:0 0 18px;font-size:18px}
@@ -109,7 +109,7 @@ button.envoyer:hover{background:var(--accent)}
 .footer-simple nav{display:flex;gap:28px;flex-wrap:wrap}
 .footer-simple a:hover{color:var(--accent)}
 .footer-main{background:var(--ink);color:var(--on-ink);border-radius:28px;padding:64px 56px 40px;margin:80px 0 48px}
-.footer-main .dispo{display:inline-block;background:var(--accent);border-radius:99px;padding:7px 18px;font-size:14px;font-weight:700}
+.footer-main .dispo{display:inline-block;background:var(--accent);border-radius:99px;padding:7px 18px;font-size:14px;font-weight:600}
 .footer-main h2{margin:26px 0 30px;max-width:560px}
 .footer-main .btn-contact{background:var(--footer-btn-bg);color:var(--footer-btn-ink)}
 .footer-main .bas{border-top:1px solid #3a3a3a;margin-top:52px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#bdbdbd;font-size:15px}
@@ -138,7 +138,7 @@ h1,h2,h3,.logo,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"C
 
 /* Corrections 12h45 : typo menu, lune/soleil visible, survols nets */
 /* Grands liens du menu plein écran et titres : Clash Display, comme la capture */
-.menu-plein nav:not(.menu-categories) a{font-family:"Clash Display","Sora",sans-serif;font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-transform:uppercase;transition:color .3s ease,transform .35s cubic-bezier(.2,.8,.25,1.2),letter-spacing .35s ease}
+.menu-plein nav:not(.menu-categories) a{font-family:"Clash Display","Sora",sans-serif;font-size:clamp(44px,6vw,68px);font-weight:600;letter-spacing:-.035em;line-height:1.02;text-transform:uppercase;transition:color .3s ease,transform .35s cubic-bezier(.2,.8,.25,1.2),letter-spacing .35s ease}
 .menu-plein nav:not(.menu-categories) a:hover,.menu-plein nav:not(.menu-categories) a:focus-visible{color:var(--accent);transform:translateX(10px) scale(1.03);letter-spacing:-.015em}
 h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font-family:"Clash Display","Sora",sans-serif}
 /* Choix / catégories : Geist Mono */
@@ -188,11 +188,11 @@ h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font
 .salamandre-centre{height:min(62vh,610px);background-image:var(--salamandre);background-size:contain;background-position:center;background-repeat:no-repeat;transition:filter .35s ease}
 :root[data-theme="dark"] .salamandre-centre{filter:invert(1) brightness(1.05)}
 .qui-je-suis{align-self:start;padding-top:6px;z-index:2}
-.photo-cercle{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F08390,#8F3232);color:#fff;font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:700;box-shadow:0 14px 30px var(--shadow);border:4px solid var(--surface)}
+.photo-cercle{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F08390,#8F3232);color:#fff;font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:600;box-shadow:0 14px 30px var(--shadow);border:4px solid var(--surface)}
 .photo-note{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:var(--gray);margin:10px 0 26px;text-transform:uppercase;letter-spacing:.08em}
 .qui-je-suis h1{font-size:42px;margin:0 0 16px}
-.qui-je-suis .nom{font-family:"Clash Display","Sora",sans-serif;font-size:26px;font-weight:700;line-height:1.15}
-.qui-je-suis .marque{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.05;color:var(--accent);margin:4px 0 14px}
+.qui-je-suis .nom{font-family:"Clash Display","Sora",sans-serif;font-size:26px;font-weight:600;line-height:1.15}
+.qui-je-suis .marque{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--accent);margin:4px 0 14px}
 .qui-je-suis .marque .aa{color:var(--ink)}
 .qui-je-suis p{font-size:18px;max-width:300px}
 @media(max-width:1100px){.ouverture.croquis{grid-template-columns:190px 1fr 270px;padding:120px 32px 110px;gap:20px}.dossier-apple{width:130px}}
@@ -204,3 +204,9 @@ h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font
  .qui-je-suis{order:3;display:flex;flex-direction:column;align-items:center}
  .qui-je-suis p{max-width:340px}
 }
+
+
+/* Navigation header : même Clash Display que le menu, graisse allégée */
+.nav-centre a,.menu-btn{font-family:"Clash Display","Sora",sans-serif;font-size:18px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.menu-plein nav:not(.menu-categories) a{font-weight:600}
+h1,h2,h3,.ouverture .nom,.ouverture .marque,.qui-je-suis .nom,.qui-je-suis .marque,.photo-cercle{font-weight:600}
