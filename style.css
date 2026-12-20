@@ -223,3 +223,27 @@ h1,h2,h3,.ouverture .nom,.ouverture .marque,.qui-je-suis .nom,.qui-je-suis .marq
 .qui-je-suis .presentation{font-family:"Sora",sans-serif;font-size:19px;line-height:1.55;margin:28px 0 0;max-width:320px}
 .qui-je-suis .presentation+.presentation{margin-top:18px}
 @media(max-width:900px){.qui-je-suis{align-items:stretch;text-align:left}.profil-entete{justify-content:center;text-align:left}.qui-je-suis .presentation{max-width:340px;margin-left:auto;margin-right:auto}}
+
+/* Échelle générale réduite d'environ 15 % : rendu plus épuré et aéré */
+body{font-size:15px}
+.header{height:88px}.logo{left:52px}.logo img{width:48px;height:68px}
+.nav-centre{gap:24px}.nav-centre a,.menu-btn{font-size:16px}
+.theme-btn{width:38px;height:38px;min-width:38px}.theme-btn svg{width:24px;height:24px}
+.menu-plein{inset:88px 0 0 0;gap:46px}.menu-plein nav{gap:18px}
+.menu-plein nav:not(.menu-categories) a{font-size:clamp(38px,5.1vw,58px)}
+.menu-plein .menu-categories a{font-size:14px;padding:8px 15px;border-radius:10px}
+.layout{margin-top:88px}.rail{top:88px;height:calc(100vh - 88px);padding:42px 34px 30px}
+:root{--rail:300px}.intro{font-size:16px;max-width:244px}.pills{margin-top:36px;max-width:252px}.pills a{font-size:14px;padding:8px 14px;border-radius:10px}.rail-foot{font-size:13px}
+.main-inner{padding:20px 42px 0}.foldex-main{padding:58px 42px 0}.wrap{max-width:780px}
+.tag{font-size:13px;padding:6px 15px}h1{font-size:49px;margin:22px 0 15px}h2{font-size:36px}h3{font-size:17px}.soustitre{font-size:16px;max-width:452px}
+.ouverture.croquis{grid-template-columns:205px 1fr 278px;gap:36px;padding:116px 54px 96px;min-height:640px}
+.dossiers-gauche{gap:22px}.dossier-apple{width:128px;gap:7px}.folder-icon{width:88px;height:66px}.folder-tab{width:39px;height:15px}.folder-body{top:12px;border-radius:9px}.folder-label{font-size:13px}
+.salamandre-centre{height:min(53vh,520px)}
+.qui-je-suis .photo-cercle{width:82px;height:82px;flex-basis:82px}.profil-entete{gap:15px}.qui-je-suis .nom{font-size:23px}.qui-je-suis .role{font-size:15px;max-width:188px}.qui-je-suis .presentation{font-size:16px;line-height:1.55;margin-top:24px;max-width:278px}.qui-je-suis .presentation+.presentation{margin-top:15px}
+.phrase{width:440px;height:36px;font-size:12px;bottom:30px;gap:12px}.phrase .fleche{font-size:14px}
+.grille{gap:54px 36px;margin:76px 0 34px}.pile{width:196px;height:192px}.badge{width:32px;height:32px;top:-14px;right:-14px;font-size:14px}.dossier .label{font-size:17px;margin-top:25px}
+.filtres button{font-size:13px;padding:7px 15px}.cartes{gap:38px 28px;margin:38px 0}.carte p{font-size:14px}.contexte{font-size:11px}.texte p{font-size:16px}.contexte-carte{padding:22px}.contexte-carte p{font-size:14px}
+.btn-contact{font-size:14px;padding:11px 22px}label{font-size:14px}input,select,textarea{padding:12px 14px}button.envoyer{padding:14px 29px}
+.footer-simple{font-size:14px;margin-top:76px;padding:26px 0 38px}.footer-main{padding:54px 48px 34px;margin:68px 0 42px}.footer-main .bas{font-size:13px;margin-top:44px;padding-top:20px}
+@media(max-width:1100px){.ouverture.croquis{grid-template-columns:168px 1fr 240px;padding:108px 28px 96px;gap:24px}.dossier-apple{width:112px}}
+@media(max-width:900px){.header{height:82px}.logo{left:18px}.logo img{width:40px;height:57px}.header-actions{right:14px}.theme-btn{width:38px;height:38px}.menu-plein{inset:82px 0 0 0}.menu-plein nav:not(.menu-categories) a{font-size:36px}h1{font-size:36px}.ouverture.croquis{padding:104px 22px 92px;min-height:100svh}.salamandre-centre{height:290px;width:100%}.dossier-apple{width:90px}.folder-icon{width:72px;height:54px}.phrase{width:calc(100% - 28px);min-height:36px;padding:9px 14px;bottom:18px}.grille{gap:44px 18px;margin-top:52px}.pile{width:146px;height:142px}.main-inner,.foldex-main{padding:20px 20px 0}.rail{padding:20px 20px 0}}
