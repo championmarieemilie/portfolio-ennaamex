@@ -33,7 +33,6 @@ function pageHome(){
     <section class="ouverture apparait" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="background-image:url('${img('salamandre')}')">
       <div class="ouverture-texte"><p class="nom">Marie-Emilie Champion</p>
       <p class="marque">Enn<span class="aa">aa</span>mex</p>
-      <p class="metier">Designer Graphique, Chargée de Communication</p>
       <p class="etoile" aria-hidden="true">✦</p></div>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>
