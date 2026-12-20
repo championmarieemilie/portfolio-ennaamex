@@ -42,12 +42,15 @@ function pageHome(){
       </nav>
       <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="--salamandre:url('${img('salamandre')}')"></div>
       <aside class="qui-je-suis">
-        <div class="photo-cercle" role="img" aria-label="Photo d'Ennaamex à venir"><span>aa</span></div>
-        <p class="photo-note">Photo à venir</p>
-        <h1>Qui je suis</h1>
-        <p class="nom">Marie-Emilie Champion</p>
-        <p class="marque">Enn<span class="aa">aa</span>mex</p>
-        <p>Designer graphique et chargée de communication. Annecy, bientôt Lyon. <span class="etoile" aria-hidden="true">✦</span></p>
+        <div class="profil-entete">
+          <img class="photo-cercle" src="${img('portrait')}" alt="Portrait de Marie-Emilie Champion" width="96" height="96">
+          <div>
+            <p class="nom">Marie-Emilie Champion</p>
+            <p class="role">Designer graphique · Chargée de communication</p>
+          </div>
+        </div>
+        <p class="presentation">Je suis designer graphique et chargée de communication. Mon travail explore le print, le web, la vidéo et la photographie, à travers des projets personnels, de cours et en entreprise.</p>
+        <p class="presentation">J’apporte aussi un regard stratégique sur la création et la diffusion de contenus. Annecy, bientôt Lyon.</p>
       </aside>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>

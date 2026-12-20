@@ -210,3 +210,16 @@ h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font
 .nav-centre a,.menu-btn{font-family:"Clash Display","Sora",sans-serif;font-size:18px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 .menu-plein nav:not(.menu-categories) a{font-weight:600}
 h1,h2,h3,.ouverture .nom,.ouverture .marque,.qui-je-suis .nom,.qui-je-suis .marque,.photo-cercle{font-weight:600}
+
+/* Nav Clash Display + bloc droite inspiré capture, sans étoile */
+.nav-centre a{font-family:"Clash Display","Sora",sans-serif;font-size:18px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.nav-centre a.actif{color:var(--accent)}
+.nav-centre a.actif::after{transform:scaleX(1)}
+.qui-je-suis{align-self:start;text-align:left}
+.profil-entete{display:flex;align-items:center;gap:18px}
+.qui-je-suis .photo-cercle{width:96px;height:96px;flex:0 0 96px;border-radius:50%;object-fit:cover;object-position:center 38%;display:block;background:none;box-shadow:0 10px 24px var(--shadow);border:3px solid var(--surface)}
+.qui-je-suis .nom{font-family:"Clash Display","Sora",sans-serif;font-size:27px;font-weight:600;line-height:1.12;margin:0}
+.qui-je-suis .role{font-family:"Sora",sans-serif;font-size:17px;line-height:1.35;color:var(--gray);margin:6px 0 0;max-width:220px}
+.qui-je-suis .presentation{font-family:"Sora",sans-serif;font-size:19px;line-height:1.55;margin:28px 0 0;max-width:320px}
+.qui-je-suis .presentation+.presentation{margin-top:18px}
+@media(max-width:900px){.qui-je-suis{align-items:stretch;text-align:left}.profil-entete{justify-content:center;text-align:left}.qui-je-suis .presentation{max-width:340px;margin-left:auto;margin-right:auto}}
