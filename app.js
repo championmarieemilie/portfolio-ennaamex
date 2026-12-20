@@ -25,14 +25,15 @@ function grilleDossiers(){
       <span class="label">${c.titre}</span></a>`}).join('')}</div>`;
 }
 function pageHome(){
-  main.innerHTML=`<div class="wrap">
+  main.innerHTML=`
     <section class="ouverture apparait" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="background-image:url('${img('salamandre')}')">
       <div class="ouverture-texte"><p class="nom">Marie-Emilie Champion</p>
       <p class="marque">Enn<span class="aa">aa</span>mex</p>
       <p class="metier">Designer Graphique, Chargée de Communication</p>
       <p class="etoile" aria-hidden="true">✦</p></div>
-      <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques →</a>
+      <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>
+    <div class="wrap">
     <section class="centre" style="margin-top:70px">
       <span class="tag apparait">Bonjour, moi c'est Ennaamex</span>
       <h1 class="apparait" style="animation-delay:.1s">Je crée des univers visuels clairs, utiles et pleins de caractère.</h1>
@@ -145,6 +146,7 @@ function route(){
   const [page,arg]=h.split('/');
   document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',page==='categorie'&&a.dataset.slug===arg));
   document.querySelectorAll('.nav-centre a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#/'+page||(page===''&&a.getAttribute('href')==='#/')));
+  document.body.classList.toggle('home',h===''||page==='');
   if(h===''||page==='')pageHome();
   else if(page==='realisations')pageRealisations();
   else if(page==='categorie')pageCategorie(arg);
