@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("ennaamex-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <title>Ennaamex — Designer graphique, chargée de communication</title>
 <meta name="description" content="Portfolio d'Ennaamex (Marie-Emilie Champion), designer graphique et chargée de communication : print, web, vidéo et photographie. Projets personnels, de cours et en entreprise.">
 <meta property="og:title" content="Ennaamex — Portfolio">
 <meta property="og:description" content="Sublimer vos idées à travers des univers uniques. Print, web, vidéo, photographie.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts.css?v=20261220-1230">
-<link rel="stylesheet" href="style.css?v=20261220-1230">
+<link rel="stylesheet" href="assets/fonts.css?v=20261220-1235">
+<link rel="stylesheet" href="style.css?v=20261220-1235">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -22,7 +24,10 @@
     <a href="#/a-propos">À propos</a>
     <a href="#/contact">Contact</a>
   </nav>
-  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-plein">Menu</button>
+  <div class="header-actions">
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Passer en mode sombre" aria-pressed="false" title="Mode sombre / clair"><span class="theme-icone" aria-hidden="true">☾</span></button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-plein">Menu</button>
+  </div>
 </header>
 <div class="menu-plein" id="menu-plein" hidden>
   <nav aria-label="Menu">
@@ -41,8 +46,8 @@
   </nav>
 </div>
 <main class="main" id="contenu" tabindex="-1"></main>
-<script src="assets/images.js?v=20261220-1230"></script>
-<script src="data.js?v=20261220-1230"></script>
-<script src="app.js?v=20261220-1230"></script>
+<script src="assets/images.js?v=20261220-1235"></script>
+<script src="data.js?v=20261220-1235"></script>
+<script src="app.js?v=20261220-1235"></script>
 </body>
 </html>

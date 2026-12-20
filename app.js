@@ -30,7 +30,7 @@ function grilleDossiers(){
 }
 function pageHome(){
   main.innerHTML=`
-    <section class="ouverture apparait" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="background-image:url('${img('salamandre')}')">
+    <section class="ouverture apparait" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="--salamandre:url('${img('salamandre')}')">
       <div class="ouverture-texte"><p class="nom">Marie-Emilie Champion</p>
       <p class="marque">Enn<span class="aa">aa</span>mex</p>
       <p class="etoile" aria-hidden="true">✦</p></div>
@@ -177,3 +177,19 @@ menuBtn.addEventListener('click',()=>{
 menuPlein.querySelectorAll('a').forEach(a=>a.addEventListener('click',fermerMenu));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menuPlein.hidden){fermerMenu();menuBtn.focus()}});
 addEventListener('hashchange',route);route();
+
+/* Bascule mode sombre / clair, choix mémorisé */
+const themeBtn=document.getElementById('theme-btn');
+function appliquerTheme(t){
+  document.documentElement.dataset.theme=t;
+  const sombre=t==='dark';
+  themeBtn.querySelector('.theme-icone').textContent=sombre?'☀':'☾';
+  themeBtn.setAttribute('aria-label',sombre?'Passer en mode clair':'Passer en mode sombre');
+  themeBtn.setAttribute('aria-pressed',String(sombre));
+}
+appliquerTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
+themeBtn.addEventListener('click',()=>{
+  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  appliquerTheme(t);
+  try{localStorage.setItem('ennaamex-theme',t)}catch(e){}
+});
