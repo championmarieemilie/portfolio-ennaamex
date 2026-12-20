@@ -6,17 +6,30 @@ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradien
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:10px 16px;z-index:99;border-radius:99px}
-/* Header fixe transparent, comme la template */
-.header{position:fixed;inset:0 0 auto 0;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:50;background:transparent}
-.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em}
-.logo .aa{color:var(--accent);font-size:30px;font-weight:700;letter-spacing:-.08em;line-height:1}
-.navpill{display:flex;gap:6px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:99px;padding:6px;backdrop-filter:blur(6px)}
-.navpill a{padding:8px 20px;border-radius:99px;font-size:16px}
-.navpill a:hover,.navpill a.actif{background:var(--ink);color:#fff}
-.btn-contact{background:var(--ink);color:#fff;padding:13px 26px;border-radius:99px;font-size:16px}
+/* Header fixe opaque, comme le modèle Studio Base d'Ennaamex */
+.header{position:fixed;inset:0 0 auto 0;height:100px;display:flex;align-items:center;z-index:50;background:#FFFDFA}
+.logo{position:absolute;left:60px;display:block;line-height:0}
+.logo img{width:38px;height:55px;display:block}
+.nav-centre{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:28px}
+.nav-centre a{font-family:"Geist Mono",ui-monospace,monospace;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:8px 2px;white-space:nowrap}
+.nav-centre a:hover,.nav-centre a.actif{color:var(--accent)}
+.menu-btn{position:absolute;right:30px;font-family:"Geist Mono",ui-monospace,monospace;font-size:17px;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 2px}
+.menu-btn:hover{color:var(--accent)}
+.menu-plein{position:fixed;inset:100px 0 0 0;z-index:45;background:var(--bg);
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center}
+.menu-plein[hidden]{display:none}
+body.menu-ouvert{overflow:hidden}
+.menu-plein nav{display:flex;flex-direction:column;gap:22px}
+.menu-plein nav a{font-family:"Clash Display","Sora",sans-serif;font-size:44px;font-weight:600;letter-spacing:-.02em;text-transform:uppercase}
+.menu-plein nav a:hover{color:var(--accent)}
+.menu-plein .menu-categories{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;max-width:720px;padding:0 24px}
+.menu-plein .menu-categories a{font-family:"Geist Mono",ui-monospace,monospace;font-size:16px;letter-spacing:.06em;text-transform:none;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px}
+.menu-plein .menu-categories a:hover{background:var(--accent)}
+.btn-contact{background:var(--ink);color:#fff;padding:13px 26px;border-radius:99px;font-size:16px;display:inline-block}
 .btn-contact:hover{background:var(--accent)}
 /* Colonne gauche fixe */
-.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);padding:150px 40px 36px;display:flex;flex-direction:column;z-index:40}
+.rail{position:fixed;left:0;top:100px;height:calc(100vh - 100px);width:var(--rail);padding:50px 40px 36px;overflow-y:auto;display:flex;flex-direction:column;z-index:40}
 .intro{font-size:19px;line-height:1.5;max-width:280px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px;max-width:290px}
 .pills a{background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:16px;transition:transform .25s,background .25s}
@@ -25,7 +38,7 @@ a{color:inherit;text-decoration:none}
 .rail-foot{margin-top:auto;border-top:1px solid #c9c5b6;padding-top:18px;display:flex;justify-content:space-between;font-size:15px;color:var(--gray)}
 .rail-foot a:hover{color:var(--accent)}
 /* Contenu droite centré */
-.main{margin-left:var(--rail);padding:120px 48px 0}
+.main{margin-left:var(--rail);padding:124px 48px 0}
 .wrap{max-width:880px;margin:0 auto}
 .tag{display:inline-block;background:#fff;border:1px solid var(--line);padding:7px 18px;border-radius:99px;font-size:15px}
 h1{font-size:58px;line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:26px 0 18px;text-wrap:balance}
@@ -33,15 +46,15 @@ h2{font-size:42px;letter-spacing:-.03em;line-height:1.1}
 h3{font-size:19px;letter-spacing:-.01em}
 .soustitre{font-size:19px;color:var(--gray);max-width:520px}
 .centre{text-align:center}.centre .soustitre{margin:0 auto}
-/* Ouverture salamandre */
-.ouverture{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;padding:24px 0 10px}
-.ouverture .nom{font-size:21px;font-weight:600}
-.ouverture .marque{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+/* Ouverture salamandre : hero plein, animal en fond cover centré, texte à gauche */
+.ouverture{position:relative;height:min(800px,calc(100vh - 124px));min-height:620px;background-size:cover;background-position:center;background-repeat:no-repeat}
+.ouverture-texte{position:absolute;left:0;top:50%;transform:translateY(-58%);max-width:380px;z-index:2;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
+.ouverture .nom{font-size:28px;font-weight:700}
+.ouverture .marque{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1.05;color:var(--accent)}
 .ouverture .marque .aa{color:var(--ink)}
-.ouverture .metier{font-size:19px;font-weight:600;margin-top:12px}
-.ouverture .etoile{font-size:26px;margin-top:14px}
-.ouverture img{width:100%;max-width:520px;justify-self:center}
-.phrase{display:block;margin:34px auto 8px;width:fit-content;border:1px solid #c9c5b6;border-radius:10px;padding:15px 30px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.35)}
+.ouverture .metier{font-size:20px;font-weight:600;margin-top:14px;max-width:340px}
+.ouverture .etoile{font-size:26px;margin-top:16px}
+.phrase{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;white-space:nowrap;border:1px solid #c9c5b6;border-radius:99px;padding:15px 30px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,253,250,.75)}
 .phrase:hover{border-color:var(--accent);color:var(--accent)}
 /* Grille dossiers */
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 40px;margin:90px 0 40px}
@@ -95,9 +108,9 @@ button.envoyer:hover{background:var(--accent)}
 @media (prefers-reduced-motion:reduce){.apparait{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 /* Mobile */
 @media(max-width:900px){
- .rail{position:static;width:auto;padding:110px 24px 0}.rail-foot{display:none}.intro{max-width:none}.pills{max-width:none;margin-top:26px}
- .main{margin-left:0;padding:36px 24px 0}.header{padding:0 20px}.navpill{display:none}
- h1{font-size:42px}.ouverture{grid-template-columns:1fr}.ouverture .marque{font-size:56px}
+ .rail{position:static;width:auto;height:auto;padding:124px 24px 0;overflow:visible}.rail-foot{display:none}.intro{max-width:none}.pills{max-width:none;margin-top:26px}
+ .main{margin-left:0;padding:36px 24px 0}.logo{left:20px}.menu-btn{right:16px}.nav-centre{display:none}
+ h1{font-size:42px}.ouverture{height:640px;min-height:560px;background-position:62% center}.ouverture-texte{max-width:300px}.ouverture .nom{font-size:23px}.ouverture .marque{font-size:44px}.ouverture .metier{font-size:17px}.phrase{white-space:normal;text-align:center;width:calc(100% - 32px);bottom:20px}.menu-plein nav a{font-size:34px}
  .grille{grid-template-columns:1fr 1fr;gap:52px 20px;margin-top:60px}.pile{width:170px;height:166px}
  .cartes,.contextes{grid-template-columns:1fr}.footer-main{padding:44px 28px 32px}
 }
@@ -105,4 +118,4 @@ button.envoyer:hover{background:var(--accent)}
 
 /* Typographies Ennaamex : Clash Display titres, Sora paragraphes, Geist Mono boutons/navigation/tags */
 h1,h2,h3,.logo,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"Clash Display","Sora",sans-serif}
-.navpill a,.btn-contact,.pills a,.tag,.filtres button,button.envoyer,.contexte,.rail-foot,.footer-simple nav,.footer-main .bas nav,.badge{font-family:"Geist Mono",ui-monospace,monospace}
+.nav-centre a,.menu-btn,.btn-contact,.pills a,.tag,.filtres button,button.envoyer,.contexte,.rail-foot,.footer-simple nav,.footer-main .bas nav,.badge{font-family:"Geist Mono",ui-monospace,monospace}

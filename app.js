@@ -26,14 +26,13 @@ function grilleDossiers(){
 }
 function pageHome(){
   main.innerHTML=`<div class="wrap">
-    <section class="ouverture apparait">
-      <div><p class="nom">Marie-Emilie Champion</p>
+    <section class="ouverture apparait" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="background-image:url('${img('salamandre')}')">
+      <div class="ouverture-texte"><p class="nom">Marie-Emilie Champion</p>
       <p class="marque">Enn<span class="aa">aa</span>mex</p>
       <p class="metier">Designer Graphique, Chargée de Communication</p>
       <p class="etoile" aria-hidden="true">✦</p></div>
-      <img src="${img('salamandre')}" alt="Salamandre en pointillisme, symbole d'Ennaamex">
+      <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques →</a>
     </section>
-    <a class="phrase apparait" href="#/realisations">Sublimer vos idées à travers des univers uniques →</a>
     <section class="centre" style="margin-top:70px">
       <span class="tag apparait">Bonjour, moi c'est Ennaamex</span>
       <h1 class="apparait" style="animation-delay:.1s">Je crée des univers visuels clairs, utiles et pleins de caractère.</h1>
@@ -145,7 +144,7 @@ function route(){
   const h=location.hash.replace(/^#\/?/,'');
   const [page,arg]=h.split('/');
   document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',page==='categorie'&&a.dataset.slug===arg));
-  document.querySelectorAll('.navpill a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#/'+page));
+  document.querySelectorAll('.nav-centre a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#/'+page||(page===''&&a.getAttribute('href')==='#/')));
   if(h===''||page==='')pageHome();
   else if(page==='realisations')pageRealisations();
   else if(page==='categorie')pageCategorie(arg);
@@ -155,4 +154,18 @@ function route(){
   else page404();
   window.scrollTo(0,0);
 }
+
+/* Menu plein écran (bouton MENU du header, comme le modèle Studio Base) */
+const menuBtn=document.getElementById('menu-btn');
+const menuPlein=document.getElementById('menu-plein');
+function fermerMenu(){menuPlein.hidden=true;menuBtn.textContent='Menu';menuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-ouvert')}
+menuBtn.addEventListener('click',()=>{
+  const ouvrir=menuPlein.hidden;
+  menuPlein.hidden=!ouvrir;
+  menuBtn.textContent=ouvrir?'Fermer':'Menu';
+  menuBtn.setAttribute('aria-expanded',String(ouvrir));
+  document.body.classList.toggle('menu-ouvert',ouvrir);
+});
+menuPlein.querySelectorAll('a').forEach(a=>a.addEventListener('click',fermerMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menuPlein.hidden){fermerMenu();menuBtn.focus()}});
 addEventListener('hashchange',route);route();
