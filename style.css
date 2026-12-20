@@ -1,7 +1,7 @@
 :root{--bg:#EDEAE0;--ink:#121212;--accent:#D61B3D;--gray:#6f6c63;--line:#d8d4c6;--rail:340px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;
+body{font-family:"Sora","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;
 background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;min-height:100vh}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -9,7 +9,7 @@ a{color:inherit;text-decoration:none}
 /* Header fixe transparent, comme la template */
 .header{position:fixed;inset:0 0 auto 0;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:50;background:transparent}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em}
-.logo .aa{color:var(--accent);font-size:30px;font-weight:800;letter-spacing:-.08em;line-height:1}
+.logo .aa{color:var(--accent);font-size:30px;font-weight:700;letter-spacing:-.08em;line-height:1}
 .navpill{display:flex;gap:6px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:99px;padding:6px;backdrop-filter:blur(6px)}
 .navpill a{padding:8px 20px;border-radius:99px;font-size:16px}
 .navpill a:hover,.navpill a.actif{background:var(--ink);color:#fff}
@@ -28,20 +28,20 @@ a{color:inherit;text-decoration:none}
 .main{margin-left:var(--rail);padding:120px 48px 0}
 .wrap{max-width:880px;margin:0 auto}
 .tag{display:inline-block;background:#fff;border:1px solid var(--line);padding:7px 18px;border-radius:99px;font-size:15px}
-h1{font-size:58px;line-height:1.02;letter-spacing:-.04em;font-weight:650;margin:26px 0 18px;text-wrap:balance}
+h1{font-size:58px;line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:26px 0 18px;text-wrap:balance}
 h2{font-size:42px;letter-spacing:-.03em;line-height:1.1}
 h3{font-size:19px;letter-spacing:-.01em}
 .soustitre{font-size:19px;color:var(--gray);max-width:520px}
 .centre{text-align:center}.centre .soustitre{margin:0 auto}
 /* Ouverture salamandre */
 .ouverture{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;padding:24px 0 10px}
-.ouverture .nom{font-size:21px;font-weight:650}
-.ouverture .marque{font-size:76px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.ouverture .nom{font-size:21px;font-weight:600}
+.ouverture .marque{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--accent)}
 .ouverture .marque .aa{color:var(--ink)}
 .ouverture .metier{font-size:19px;font-weight:600;margin-top:12px}
 .ouverture .etoile{font-size:26px;margin-top:14px}
 .ouverture img{width:100%;max-width:520px;justify-self:center}
-.phrase{display:block;margin:34px auto 8px;width:fit-content;border:1px solid #c9c5b6;border-radius:10px;padding:15px 30px;font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.35)}
+.phrase{display:block;margin:34px auto 8px;width:fit-content;border:1px solid #c9c5b6;border-radius:10px;padding:15px 30px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.35)}
 .phrase:hover{border-color:var(--accent);color:var(--accent)}
 /* Grille dossiers */
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 40px;margin:90px 0 40px}
@@ -102,3 +102,7 @@ button.envoyer:hover{background:var(--accent)}
  .cartes,.contextes{grid-template-columns:1fr}.footer-main{padding:44px 28px 32px}
 }
 @media(max-width:480px){.grille{grid-template-columns:1fr}}
+
+/* Typographies Ennaamex : Clash Display titres, Sora paragraphes, Geist Mono boutons/navigation/tags */
+h1,h2,h3,.logo,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"Clash Display","Sora",sans-serif}
+.navpill a,.btn-contact,.pills a,.tag,.filtres button,button.envoyer,.contexte,.rail-foot,.footer-simple nav,.footer-main .bas nav,.badge{font-family:"Geist Mono",ui-monospace,monospace}
