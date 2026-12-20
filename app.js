@@ -1,10 +1,14 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const pills=document.getElementById('pills');
 const img=k=>window.IMAGES[k]||'';
-pills.innerHTML=CATEGORIES.map(c=>`<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${c.titre}</a>`).join('');
 
+const railHTML=()=>`<aside class="rail" aria-label="Présentation et catégories">
+  <p class="intro">Designer graphique &amp; chargée de communication. Print, web, vidéo, photographie — projets personnels, de cours et en entreprise.</p>
+  <nav class="pills" aria-label="Catégories">${CATEGORIES.map(c=>`<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${c.titre}</a>`).join('')}</nav>
+  <div class="rail-foot"><span>© 2027 Ennaamex</span><a href="#/realisations">Index</a></div>
+</aside>`;
+const layout=inner=>`<div class="layout">${railHTML()}<div class="main-inner">${inner}</div></div>`;
 const footerSimple=()=>`<footer class="footer-simple">
   <span><strong>aa</strong> Ennaamex</span>
   <nav><a href="#/realisations">Réalisations</a><a href="#/a-propos">À propos</a><a href="#/contact">Contact</a><a href="#/mentions-legales">Mentions légales</a></nav>
@@ -33,18 +37,21 @@ function pageHome(){
       <p class="etoile" aria-hidden="true">✦</p></div>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>
-    <div class="wrap">
-    <section class="centre" style="margin-top:70px">
-      <span class="tag apparait">Bonjour, moi c'est Ennaamex</span>
-      <h1 class="apparait" style="animation-delay:.1s">Je crée des univers visuels clairs, utiles et pleins de caractère.</h1>
-      <p class="soustitre apparait" style="animation-delay:.2s">Print, web, vidéo, photographie : ouvre un dossier pour découvrir mes projets personnels, de cours et en entreprise.</p>
-    </section>
-    ${grilleDossiers()}
-    ${footerSimple()}
-  </div>`;
+    <section class="section-foldex" aria-label="Réalisations par catégorie">
+      ${railHTML()}
+      <div class="foldex-main"><div class="wrap">
+        <section class="centre">
+          <span class="tag apparait">Bonjour, moi c'est Ennaamex</span>
+          <h1 class="apparait" style="animation-delay:.1s">Je crée des univers visuels clairs, utiles et pleins de caractère.</h1>
+          <p class="soustitre apparait" style="animation-delay:.2s">Print, web, vidéo, photographie : ouvre un dossier pour découvrir mes projets personnels, de cours et en entreprise.</p>
+        </section>
+        ${grilleDossiers()}
+        ${footerSimple()}
+      </div></div>
+    </section>`;
 }
 function pageRealisations(){
-  main.innerHTML=`<div class="wrap">
+  main.innerHTML=layout(`<div class="wrap">
     <section class="centre">
       <span class="tag apparait">Archive complète</span>
       <h1 class="apparait" style="animation-delay:.1s">Réalisations</h1>
@@ -52,14 +59,14 @@ function pageRealisations(){
     </section>
     ${grilleDossiers()}
     ${footerSimple()}
-  </div>`;
+  </div>`);
 }
 function pageCategorie(slug,filtre='Tous'){
   const c=CATEGORIES.find(x=>x.slug===slug);
   if(!c)return page404();
   const contextes=['Tous','Personnel','Cours','Entreprise'];
   const projets=c.projets.filter(p=>filtre==='Tous'||p.contexte===filtre);
-  main.innerHTML=`<div class="wrap">
+  main.innerHTML=layout(`<div class="wrap">
     <section class="centre">
       <span class="tag apparait">Catégorie</span>
       <h1 class="apparait" style="animation-delay:.1s">${c.titre}</h1>
@@ -78,11 +85,11 @@ function pageCategorie(slug,filtre='Tous'){
       </article>`).join(''):'<p>Aucun projet dans ce contexte pour le moment.</p>'}
     </div>
     ${footerSimple()}
-  </div>`;
+  </div>`);
   main.querySelectorAll('[data-filtre]').forEach(b=>b.addEventListener('click',()=>pageCategorie(slug,b.dataset.filtre)));
 }
 function pageAPropos(){
-  main.innerHTML=`<div class="wrap">
+  main.innerHTML=layout(`<div class="wrap">
     <span class="tag apparait">À propos</span>
     <h1 class="apparait" style="animation-delay:.1s">Designer graphique, chargée de communication, collectionneuse d'univers.</h1>
     <div class="texte apparait" style="animation-delay:.2s">
@@ -96,10 +103,10 @@ function pageAPropos(){
       <div class="contexte-carte"><h3>Entreprise</h3><p>Communication et graphisme en contexte réel, avec de vraies contraintes.</p></div>
     </div>
     ${footerSimple()}
-  </div>`;
+  </div>`);
 }
 function pageContact(){
-  main.innerHTML=`<div class="wrap">
+  main.innerHTML=layout(`<div class="wrap">
     <span class="tag apparait">Travaillons ensemble</span>
     <h1 class="apparait" style="animation-delay:.1s">Parle-moi de ton projet.</h1>
     <form id="form-contact" class="apparait" style="animation-delay:.2s">
@@ -112,7 +119,7 @@ function pageContact(){
       <p style="color:var(--gray);font-size:15px">Réponse sous 2 jours ouvrés en général. Le formulaire ouvre ton application e-mail.</p>
     </form>
     ${footerMain()}
-  </div>`;
+  </div>`);
   document.getElementById('form-contact').addEventListener('submit',e=>{
     e.preventDefault();const f=new FormData(e.target);
     const sujet=encodeURIComponent('Projet '+f.get('service')+' — '+f.get('nom'));
@@ -121,7 +128,7 @@ function pageContact(){
   });
 }
 function pageMentions(){
-  main.innerHTML=`<div class="wrap">
+  main.innerHTML=layout(`<div class="wrap">
     <span class="tag">Légal</span><h1>Mentions légales</h1>
     <div class="texte">
       <p><strong>Éditrice du site :</strong> Marie-Emilie Champion (Ennaamex), designer graphique et chargée de communication.</p>
@@ -131,20 +138,19 @@ function pageMentions(){
       <p><em>À compléter : adresse e-mail de contact et, le cas échéant, numéro SIRET.</em></p>
     </div>
     ${footerSimple()}
-  </div>`;
+  </div>`);
 }
 function page404(){
-  main.innerHTML=`<div class="wrap centre">
+  main.innerHTML=layout(`<div class="wrap centre">
     <span class="tag">404</span><h1>Page introuvable</h1>
     <p class="soustitre">Cette page n'existe pas, mais les dossiers, eux, sont bien là.</p>
     <p style="margin-top:34px"><a class="btn-contact" href="#/">Retour à l'accueil</a></p>
     ${footerMain()}
-  </div>`;
+  </div>`);
 }
 function route(){
   const h=location.hash.replace(/^#\/?/,'');
   const [page,arg]=h.split('/');
-  document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',page==='categorie'&&a.dataset.slug===arg));
   document.querySelectorAll('.nav-centre a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#/'+page||(page===''&&a.getAttribute('href')==='#/')));
   document.body.classList.toggle('home',h===''||page==='');
   if(h===''||page==='')pageHome();
@@ -154,6 +160,7 @@ function route(){
   else if(page==='contact')pageContact();
   else if(page==='mentions-legales')pageMentions();
   else page404();
+  document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',page==='categorie'&&a.dataset.slug===arg));
   window.scrollTo(0,0);
 }
 
