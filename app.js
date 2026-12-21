@@ -2,6 +2,9 @@
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
 const img=k=>window.IMAGES[k]||'';
+const projetsDe=slug=>PROJETS.filter(pr=>slug==='preferes'?pr.preferes:pr.categories.includes(slug));
+const couverture=pr=>pr.visuels[0].image;
+const mockupAFaire=pr=>pr.visuels.some(v=>v.mockup===false);
 
 const railHTML=()=>`<aside class="rail" aria-label="Présentation et catégories">
   <p class="intro">Brand Content Manager et graphiste. Print, web, vidéo, photographie — projets personnels, de cours et en entreprise.</p>
@@ -23,22 +26,31 @@ const footerMain=()=>`<footer class="footer-main">
 
 function grilleDossiers(){
   return `<div class="grille">${CATEGORIES.map((c,i)=>{
-    const imgs=c.projets.length?[0,1,2].map(n=>c.projets[n%c.projets.length].image):['salamandre','portrait','salamandre'];
-    return `<a class="dossier apparait" style="animation-delay:${.15+i*.08}s" href="#/categorie/${c.slug}" aria-label="Ouvrir la catégorie ${c.titre}">
-      <span class="pile">${imgs.map(k=>`<img src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${c.projets.length}</span></span>
+    const projets=projetsDe(c.slug);
+    const imgs=projets.length?[0,1,2].map(n=>couverture(projets[n%projets.length])):['salamandre','portrait','salamandre'];
+    return `<a class="dossier apparait" style="animation-delay:${.15+i*.08}s" href="#/categorie/${c.slug}" aria-label="Ouvrir la catégorie ${c.titre}, ${projets.length} projet${projets.length>1?'s':''}">
+      <span class="pile">${imgs.map(k=>`<img src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${projets.length}</span></span>
       <span class="label">${c.titre}</span></a>`}).join('')}</div>`;
 }
-const dossierApple=(href,label)=>`<a class="dossier-apple" href="${href}" aria-label="Ouvrir ${label}">
+const apercuProjets=(titre,items)=>`<span class="apercu-projets" role="tooltip">
+  <span class="apercu-titre">${titre}</span>
+  <span class="apercu-miniatures">${items.slice(0,3).map((it,i)=>`<img src="${img(it.image)}" alt="" loading="lazy" style="--i:${i}">`).join('')}</span>
+  <span class="apercu-noms">${items.length?items.map(it=>`<span>${it.titre}</span>`).join(''):'<span>Contenu à venir</span>'}</span>
+</span>`;
+const dossierApple=(href,label,items=[])=>`<span class="dossier-wrap">
+  <a class="dossier-apple" href="${href}" aria-label="Ouvrir ${label}${items.length?' : '+items.map(i=>i.titre).join(', '):''}" aria-haspopup="true">
   <span class="folder-icon" aria-hidden="true"><span class="folder-tab"></span><span class="folder-body"></span></span>
-  <span class="folder-label">${label}</span></a>`;
+  <span class="folder-label">${label}</span></a>
+  ${apercuProjets(label,items)}</span>`;
+const itemsCategorie=slug=>projetsDe(slug).map(pr=>({titre:pr.titre,image:couverture(pr)}));
 function pageHome(){
   main.innerHTML=`
     <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
       <nav class="dossiers-gauche" aria-label="Dossiers projets">
-        ${dossierApple('#/categorie/preferes','Dernier projet')}
-        ${dossierApple('#/categorie/web','Web')}
-        ${dossierApple('#/categorie/print','Print')}
-        ${dossierApple('#/a-propos','Identité visuelle')}
+        ${dossierApple('#/projet/'+PROJETS[0].slug,'Dernier projet',[{titre:PROJETS[0].titre,image:couverture(PROJETS[0])}])}
+        ${dossierApple('#/categorie/web','Web',itemsCategorie('web'))}
+        ${dossierApple('#/categorie/print','Print',itemsCategorie('print'))}
+        ${dossierApple('#/a-propos','Identité visuelle',[{titre:'Salamandre pointillée',image:'salamandre'},{titre:'ÉPINE — LYRA',image:'epineGatefold'},{titre:'Saint-Gervais Mont Blanc',image:'saintGervais'}])}
       </nav>
       <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="--salamandre:url('${img('salamandre')}')"></div>
       <aside class="qui-je-suis">
@@ -66,6 +78,20 @@ function pageHome(){
         ${footerSimple()}
       </div></div>
     </section>`;
+  if(matchMedia('(hover:none)').matches){
+    main.querySelectorAll('.dossier-wrap').forEach(w=>{
+      w.querySelector('.dossier-apple').addEventListener('click',e=>{
+        if(!w.classList.contains('apercu-ouvert')){
+          e.preventDefault();
+          main.querySelectorAll('.dossier-wrap.apercu-ouvert').forEach(x=>x.classList.remove('apercu-ouvert'));
+          w.classList.add('apercu-ouvert');
+        }
+      });
+    });
+    main.addEventListener('click',e=>{
+      if(!e.target.closest('.dossier-wrap'))main.querySelectorAll('.dossier-wrap.apercu-ouvert').forEach(x=>x.classList.remove('apercu-ouvert'));
+    });
+  }
 }
 function pageRealisations(){
   main.innerHTML=layout(`<div class="wrap">
@@ -81,8 +107,9 @@ function pageRealisations(){
 function pageCategorie(slug,filtre='Tous'){
   const c=CATEGORIES.find(x=>x.slug===slug);
   if(!c)return page404();
+  const tous=projetsDe(slug);
   const contextes=['Tous','Personnel','Cours','Entreprise'];
-  const projets=c.projets.filter(p=>filtre==='Tous'||p.contexte===filtre);
+  const projets=tous.filter(pr=>filtre==='Tous'||pr.contexte===filtre);
   main.innerHTML=layout(`<div class="wrap">
     <section class="centre">
       <span class="tag apparait">Catégorie</span>
@@ -92,19 +119,43 @@ function pageCategorie(slug,filtre='Tous'){
     <div class="filtres" role="group" aria-label="Filtrer par contexte">
       ${contextes.map(x=>`<button class="${x===filtre?'actif':''}" data-filtre="${x}">${x}</button>`).join('')}
     </div>
-    <div class="cartes">${projets.length?projets.map((p,i)=>`
-      <article class="carte apparait" style="animation-delay:${i*.08}s">
-        <img src="${img(p.image)}" alt="Visuel du projet ${p.titre}" loading="lazy">
-        <h3>${p.titre}</h3><p>${p.description}</p>
-        <span class="contexte">${p.contexte}</span>
-        ${p.apercu?'<br><span class="apercu">Prévisualisation</span>':''}${p.mockup===false?' <span class="mockup-manquant">Mockup à faire</span>':''}
-        ${p.lien?`<br><a href="${p.lien}" target="_blank" rel="noopener">Voir le projet ↗</a>`:''}
-      </article>`).join(''):'<p>Aucun projet dans ce contexte pour le moment.</p>'}
+    <div class="cartes">${projets.length?projets.map((pr,i)=>`
+      <a class="carte carte-projet apparait" style="animation-delay:${i*.08}s" href="#/projet/${pr.slug}" aria-label="Ouvrir le dossier du projet ${pr.titre}, ${pr.visuels.length} visuel${pr.visuels.length>1?'s':''}">
+        <span class="pile-projet">${pr.visuels.slice(0,3).map(v=>`<img src="${img(v.image)}" alt="" loading="lazy">`).join('')}<span class="badge">${pr.visuels.length}</span></span>
+        <h3>${pr.titre}</h3><p>${pr.description}</p>
+        <span class="contexte">${pr.contexte}</span>
+        ${pr.apercu?'<br><span class="apercu">Prévisualisation</span>':''}${mockupAFaire(pr)?' <span class="mockup-manquant">Mockup à faire</span>':''}
+        <span class="ouvrir-dossier">Ouvrir le dossier →</span>
+      </a>`).join(''):'<p>Aucun projet dans ce contexte pour le moment.</p>'}
     </div>
-    ${c.projets.length?'':'<p class="vide">Contenu à venir — rien dans ton Drive pour cette catégorie pour le moment.</p>'}
+    ${tous.length?'':'<p class="vide">Contenu à venir — rien dans ton Drive pour cette catégorie pour le moment.</p>'}
     ${footerSimple()}
   </div>`);
   main.querySelectorAll('[data-filtre]').forEach(b=>b.addEventListener('click',()=>pageCategorie(slug,b.dataset.filtre)));
+  document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',a.dataset.slug===slug));
+}
+function pageProjet(slug){
+  const pr=PROJETS.find(x=>x.slug===slug);
+  if(!pr)return page404();
+  const cat=CATEGORIES.find(c=>c.slug===pr.categories[0]);
+  main.innerHTML=layout(`<div class="wrap">
+    <a class="retour" href="#/categorie/${cat.slug}">← ${cat.titre}</a>
+    <section class="projet-entete">
+      <span class="tag apparait">Dossier projet</span>
+      <h1 class="apparait" style="animation-delay:.1s">${pr.titre}</h1>
+      <p class="soustitre apparait" style="animation-delay:.2s">${pr.description}</p>
+      <p class="projet-meta"><span class="contexte">${pr.contexte}</span>
+      ${pr.apercu?'<span class="apercu">Prévisualisation</span>':''}${mockupAFaire(pr)?'<span class="mockup-manquant">Mockup à faire</span>':''}</p>
+    </section>
+    <div class="galerie-projet">${pr.visuels.map((v,i)=>`
+      <figure class="apparait" style="animation-delay:${i*.08}s">
+        <img src="${img(v.image)}" alt="${pr.titre} — ${v.legende}" loading="lazy">
+        <figcaption>${v.legende}${v.mockup===false?' <span class="mockup-manquant">Mockup à faire</span>':''}</figcaption>
+      </figure>`).join('')}
+    </div>
+    ${footerSimple()}
+  </div>`);
+  document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',a.dataset.slug===cat.slug));
 }
 function pageAPropos(){
   main.innerHTML=layout(`<div class="wrap">
@@ -174,6 +225,7 @@ function route(){
   if(h===''||page==='')pageHome();
   else if(page==='realisations')pageRealisations();
   else if(page==='categorie')pageCategorie(arg);
+  else if(page==='projet')pageProjet(arg);
   else if(page==='a-propos')pageAPropos();
   else if(page==='contact')pageContact();
   else if(page==='mentions-legales')pageMentions();
