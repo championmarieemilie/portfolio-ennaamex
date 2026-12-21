@@ -22,7 +22,7 @@ const couverture=pr=>pr.visuels[0].image;
 const mockupAFaire=pr=>pr.visuels.some(v=>v.mockup===false);
 
 const railHTML=()=>`<aside class="rail" aria-label="Présentation et catégories">
-  <p class="intro">Brand Content Manager et graphiste. Print, web, vidéo, photographie — projets personnels, de cours et en entreprise.</p>
+  <p class="intro">Brand Content Manager et graphiste. Print, web, photographie et vidéos courtes pour les réseaux sociaux. Projets personnels, de cours et en entreprise.</p>
   <nav class="pills" aria-label="Catégories">${CATEGORIES.map(c=>`<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${c.titre}</a>`).join('')}</nav>
   <div class="rail-foot"><span>© 2027 Ennaamex</span><a href="#/realisations">Index</a></div>
 </aside>`;
@@ -74,7 +74,7 @@ function pageHome(){
             <p class="role">Brand Content Manager et graphiste</p>
           </div>
         </div>
-        <p class="presentation">Je suis Brand Content Manager et graphiste. Mon travail explore le print, le web, la photographie et la vidéo pour les réseaux sociaux — je ne suis pas vidéaste, je crée des contenus courts pensés pour les plateformes — à travers des projets personnels, de cours et en entreprise.</p>
+        <p class="presentation">Je suis Brand Content Manager et graphiste. Je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Je ne suis pas vidéaste. Mon terrain, ce sont les contenus qui vivent sur les plateformes, à travers des projets personnels, de cours et en entreprise.</p>
         <p class="presentation">J’apporte aussi un regard stratégique sur la création et la diffusion de contenus. Annecy, bientôt Lyon.</p>
       </aside>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
@@ -264,7 +264,7 @@ function pageAPropos(){
     <span class="tag apparait">À propos</span>
     <h1 class="apparait" style="animation-delay:.1s">Brand Content Manager et graphiste, collectionneuse d'univers.</h1>
     <div class="texte apparait" style="animation-delay:.2s">
-      <p>Je m'appelle Marie-Emilie Champion, Ennaamex comme nom de créatrice. En bachelor création numérique à MyDigitalSchool, je travaille le print, le web, la photographie et la vidéo pour les réseaux sociaux, avec des contenus courts pensés pour les plateformes.</p>
+      <p>Je m'appelle Marie-Emilie Champion, Ennaamex comme nom de créatrice. En bachelor création numérique à MyDigitalSchool, je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Je ne suis pas vidéaste. Mon terrain, ce sont les contenus qui vivent sur les plateformes.</p>
       <p>Basée à Annecy, bientôt à Lyon, je cherche une alternance où mettre cette polyvalence au service d'une équipe. Ma salamandre en pointillisme est ma signature : un animal qui traverse le feu sans brûler.</p>
       <p><em>Texte à personnaliser avec tes mots.</em></p>
     </div>
