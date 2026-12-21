@@ -29,11 +29,11 @@ function grilleDossiers(){
     const projets=projetsDe(c.slug);
     const imgs=projets.length?[0,1,2].map(n=>couverture(projets[n%projets.length])):['salamandre','portrait','salamandre'];
     return `<a class="dossier apparait" style="animation-delay:${.15+i*.08}s" href="#/categorie/${c.slug}" aria-label="Ouvrir la catégorie ${c.titre}, ${projets.length} projet${projets.length>1?'s':''}">
-      <span class="pile">${imgs.map(k=>`<img src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${projets.length}</span></span>
+      <span class="pile">${imgs.map(k=>`<img draggable="false" src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${projets.length}</span></span>
       <span class="label">${c.titre}</span></a>`}).join('')}</div>`;
 }
 const apercuProjets=(titre,items)=>`<span class="apercu-projets" aria-hidden="true">
-  <span class="apercu-miniatures">${items.slice(0,3).map((it,i)=>`<img src="${img(it.image)}" alt="" loading="lazy" style="--i:${i}">`).join('')}</span>
+  <span class="apercu-miniatures">${items.slice(0,3).map((it,i)=>`<img draggable="false" src="${img(it.image)}" alt="" loading="lazy" style="--i:${i}">`).join('')}</span>
 </span>`;
 const dossierApple=(href,label,items=[])=>`<span class="dossier-wrap">
   <a class="dossier-apple" href="${href}" aria-label="Ouvrir ${label}${items.length?' : '+items.map(i=>i.titre).join(', '):''}" aria-haspopup="true">
@@ -53,7 +53,7 @@ function pageHome(){
       <div class="salamandre-centre" role="img" aria-label="Salamandre en pointillisme, symbole d'Ennaamex" style="--salamandre:url('${img('salamandre')}')"></div>
       <aside class="qui-je-suis">
         <div class="profil-entete">
-          <img class="photo-cercle" src="${img('portrait')}" alt="Portrait de Marie-Emilie Champion" width="96" height="96">
+          <img draggable="false" class="photo-cercle" src="${img('portrait')}" alt="Portrait de Marie-Emilie Champion" width="96" height="96">
           <div>
             <p class="nom">Marie-Emilie Champion</p>
             <p class="role">Brand Content Manager et graphiste</p>
@@ -86,7 +86,7 @@ function grilleProjets(projets){
     const cats=pr.categories.map(slug=>CATEGORIES.find(c=>c.slug===slug)?.titre).filter(Boolean).join(' · ');
     const meta=[cats,pr.contexte!=='À confirmer'?pr.contexte:''].filter(Boolean).join(' — ');
     return `<a class="rea-carte apparait" style="animation-delay:${i*.07}s" href="#/projet/${pr.slug}" aria-label="Ouvrir le projet ${pr.titre}">
-      <span class="rea-image"><img src="${img(couverture(pr))}" alt="${pr.titre}" loading="lazy"></span>
+      <span class="rea-image"><img draggable="false" src="${img(couverture(pr))}" alt="${pr.titre}" loading="lazy"></span>
       <span class="rea-titre">${pr.titre}</span>
       ${meta?`<span class="rea-meta">${meta}</span>`:''}
     </a>`}).join('')}</div>`;
@@ -130,14 +130,108 @@ function pageProjet(slug){
     </section>
     <div class="galerie-projet">${pr.visuels.map((v,i)=>`
       <figure class="apparait" style="animation-delay:${i*.08}s">
-        <img src="${img(v.image)}" alt="${pr.titre} — ${v.legende}" loading="lazy">
+        <button class="galerie-ouvrir" type="button" data-visionneuse="${i}" aria-label="Agrandir l’image : ${v.legende}">
+          <img draggable="false" src="${img(v.image)}" alt="${pr.titre} — ${v.legende}" loading="lazy">
+        </button>
         <figcaption>${v.legende}${v.mockup===false?' <span class="mockup-manquant">Mockup à faire</span>':''}</figcaption>
       </figure>`).join('')}
     </div>
     ${footerSimple()}
   </div>`);
   document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',a.dataset.slug===cat.slug));
+  main.querySelectorAll('[data-visionneuse]').forEach(b=>b.addEventListener('click',()=>ouvrirVisionneuse(pr,Number(b.dataset.visionneuse),b)));
 }
+
+/* Visionneuse plein écran des visuels de projet + protection anti-téléchargement direct */
+let visionneuse=null, visionneuseProjet=null, visionneuseIndex=0, visionneuseDeclencheur=null;
+function creerVisionneuse(){
+  if(visionneuse)return visionneuse;
+  visionneuse=document.createElement('div');
+  visionneuse.className='visionneuse';
+  visionneuse.hidden=true;
+  visionneuse.setAttribute('role','dialog');
+  visionneuse.setAttribute('aria-modal','true');
+  visionneuse.setAttribute('aria-label','Visionneuse image en grand');
+  visionneuse.innerHTML=`
+    <button class="visionneuse-fermer" type="button" aria-label="Fermer la visionneuse">×</button>
+    <button class="visionneuse-nav visionneuse-prec" type="button" aria-label="Image précédente">‹</button>
+    <figure class="visionneuse-figure">
+      <img class="visionneuse-image" draggable="false" alt="">
+      <figcaption class="visionneuse-legende"></figcaption>
+    </figure>
+    <button class="visionneuse-nav visionneuse-suiv" type="button" aria-label="Image suivante">›</button>`;
+  document.body.appendChild(visionneuse);
+  visionneuse.querySelector('.visionneuse-fermer').addEventListener('click',fermerVisionneuse);
+  visionneuse.querySelector('.visionneuse-prec').addEventListener('click',()=>naviguerVisionneuse(-1));
+  visionneuse.querySelector('.visionneuse-suiv').addEventListener('click',()=>naviguerVisionneuse(1));
+  visionneuse.addEventListener('click',e=>{
+    if(e.target===visionneuse||e.target.classList.contains('visionneuse-figure'))fermerVisionneuse();
+  });
+  let toucheX=null;
+  visionneuse.addEventListener('touchstart',e=>{toucheX=e.changedTouches[0].clientX},{passive:true});
+  visionneuse.addEventListener('touchend',e=>{
+    if(toucheX===null)return;
+    const dx=e.changedTouches[0].clientX-toucheX;
+    if(Math.abs(dx)>48)naviguerVisionneuse(dx<0?1:-1);
+    toucheX=null;
+  },{passive:true});
+  return visionneuse;
+}
+function majVisionneuse(){
+  const v=visionneuseProjet.visuels[visionneuseIndex];
+  const image=visionneuse.querySelector('.visionneuse-image');
+  image.src=img(v.image);
+  image.alt=visionneuseProjet.titre+' — '+v.legende;
+  const total=visionneuseProjet.visuels.length;
+  visionneuse.querySelector('.visionneuse-legende').textContent=
+    visionneuseProjet.titre+' — '+v.legende+(total>1?'  ·  '+(visionneuseIndex+1)+' / '+total:'');
+  visionneuse.querySelector('.visionneuse-prec').hidden=total<2;
+  visionneuse.querySelector('.visionneuse-suiv').hidden=total<2;
+}
+function ouvrirVisionneuse(pr,index,declencheur){
+  creerVisionneuse();
+  visionneuseProjet=pr;
+  visionneuseIndex=index;
+  visionneuseDeclencheur=declencheur||document.activeElement;
+  majVisionneuse();
+  visionneuse.hidden=false;
+  document.body.classList.add('visionneuse-ouverte');
+  requestAnimationFrame(()=>visionneuse.classList.add('visible'));
+  visionneuse.querySelector('.visionneuse-fermer').focus();
+}
+function fermerVisionneuse(){
+  if(!visionneuse||visionneuse.hidden)return;
+  visionneuse.classList.remove('visible');
+  visionneuse.hidden=true;
+  document.body.classList.remove('visionneuse-ouverte');
+  if(visionneuseDeclencheur&&document.contains(visionneuseDeclencheur))visionneuseDeclencheur.focus();
+}
+function naviguerVisionneuse(sens){
+  if(!visionneuseProjet)return;
+  const total=visionneuseProjet.visuels.length;
+  visionneuseIndex=(visionneuseIndex+sens+total)%total;
+  majVisionneuse();
+}
+addEventListener('keydown',e=>{
+  if(!visionneuse||visionneuse.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();fermerVisionneuse();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();naviguerVisionneuse(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();naviguerVisionneuse(1);}
+  else if(e.key==='Tab'){
+    const boutons=[...visionneuse.querySelectorAll('button:not([hidden])')];
+    if(!boutons.length)return;
+    const premier=boutons[0],dernier=boutons[boutons.length-1];
+    if(e.shiftKey&&document.activeElement===premier){e.preventDefault();dernier.focus();}
+    else if(!e.shiftKey&&document.activeElement===dernier){e.preventDefault();premier.focus();}
+  }
+});
+/* Pas de téléchargement direct : ni clic droit, ni glisser-déposer sur les visuels.
+   L'accès clavier (Tab, Entrée, flèches, Échap) reste entièrement fonctionnel. */
+const estVisuelProtege=t=>t instanceof Element&&!!t.closest('img,.salamandre-centre,.visionneuse-image');
+document.addEventListener('contextmenu',e=>{if(estVisuelProtege(e.target))e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(estVisuelProtege(e.target))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(estVisuelProtege(e.target))e.preventDefault();});
+
 function pageAPropos(){
   main.innerHTML=layout(`<div class="wrap">
     <span class="tag apparait">À propos</span>
