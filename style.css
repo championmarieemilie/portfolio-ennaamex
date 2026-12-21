@@ -399,3 +399,30 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
 .header{background:transparent;transition:background-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
 .header.header-scroll,body.menu-ouvert .header{background:var(--header-bg);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);box-shadow:0 1px 0 var(--line)}
 @media (prefers-reduced-motion:reduce){.header{transition:none}}
+
+/* Correction responsive urgente 21/12 : aucun chevauchement mobile/tablette */
+@media(max-width:900px){
+ .ouverture.croquis{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;row-gap:28px;padding:108px 22px 48px;overflow:visible}
+ .salamandre-centre{order:1;flex:none;width:min(620px,100%);height:clamp(300px,56vw,420px);min-height:0;background-size:contain;background-position:center}
+ .qui-je-suis{order:2;flex:none;width:min(420px,100%);align-self:center}
+ .dossiers-gauche{order:3;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(680px,100%);align-items:start}
+ .dossier-wrap{display:block;width:100%;min-width:0}
+ .dossier-apple{width:100%;min-width:0}
+ .folder-icon{width:min(84px,100%);height:auto;aspect-ratio:4/3}
+ .folder-label{display:block;width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:center;line-height:1.3}
+ .phrase{order:4;position:static;left:auto;bottom:auto;transform:none;flex:none;width:min(520px,100%);margin:0}
+ .section-foldex{display:block;margin-top:8px}
+ .section-foldex .rail{position:static;top:auto;height:auto;width:auto;flex:none;overflow:visible;padding:28px 22px 8px}
+ .section-foldex .intro{max-width:560px}
+ .section-foldex .pills{max-width:560px;margin-top:22px}
+ .foldex-main{padding-top:34px}
+}
+@media(max-width:640px){
+ .ouverture.croquis{padding:100px 18px 42px;row-gap:24px}
+ .salamandre-centre{height:clamp(270px,74vw,360px)}
+ .dossiers-gauche{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;width:min(360px,100%)}
+ .folder-icon{width:88px}
+ .folder-label{font-size:13px}
+ .phrase{width:100%}
+ .section-foldex .rail{padding-inline:18px}
+}
