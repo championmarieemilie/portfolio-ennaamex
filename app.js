@@ -80,46 +80,40 @@ function pageHome(){
     });
   }
 }
-function pageRealisations(){
-  main.innerHTML=layout(`<div class="wrap">
-    <section class="centre">
-      <span class="tag apparait">Archive complète</span>
-      <h1 class="apparait" style="animation-delay:.1s">Réalisations</h1>
-      <p class="soustitre apparait" style="animation-delay:.2s">Une sélection de projets print, web, vidéo et photographie.</p>
-    </section>
-    ${grilleDossiers()}
-    ${footerSimple()}
-  </div>`);
+function grilleProjets(projets){
+  if(!projets.length)return '<p class="rea-vide">Contenu à venir.</p>';
+  return `<div class="rea-grille">${projets.map((pr,i)=>{
+    const cats=pr.categories.map(slug=>CATEGORIES.find(c=>c.slug===slug)?.titre).filter(Boolean).join(' · ');
+    const meta=[cats,pr.contexte!=='À confirmer'?pr.contexte:''].filter(Boolean).join(' — ');
+    return `<a class="rea-carte apparait" style="animation-delay:${i*.07}s" href="#/projet/${pr.slug}" aria-label="Ouvrir le projet ${pr.titre}">
+      <span class="rea-image"><img src="${img(couverture(pr))}" alt="${pr.titre}" loading="lazy"></span>
+      <span class="rea-titre">${pr.titre}</span>
+      ${meta?`<span class="rea-meta">${meta}</span>`:''}
+    </a>`}).join('')}</div>`;
 }
-function pageCategorie(slug,filtre='Tous'){
-  const c=CATEGORIES.find(x=>x.slug===slug);
-  if(!c)return page404();
-  const tous=projetsDe(slug);
+function pageRealisations(categorie='tous',contexte='Tous'){
+  const filtres=[{slug:'tous',titre:'Tous'},...CATEGORIES];
   const contextes=['Tous','Personnel','Cours','Entreprise'];
-  const projets=tous.filter(pr=>filtre==='Tous'||pr.contexte===filtre);
-  main.innerHTML=layout(`<div class="wrap">
-    <section class="centre">
-      <span class="tag apparait">Catégorie</span>
-      <h1 class="apparait" style="animation-delay:.1s">${c.titre}</h1>
-      <p class="soustitre apparait" style="animation-delay:.2s">${c.description}</p>
-    </section>
-    <div class="filtres" role="group" aria-label="Filtrer par contexte">
-      ${contextes.map(x=>`<button class="${x===filtre?'actif':''}" data-filtre="${x}">${x}</button>`).join('')}
+  let projets=categorie==='tous'?PROJETS:projetsDe(categorie);
+  if(contexte!=='Tous')projets=projets.filter(pr=>pr.contexte===contexte);
+  const titre=categorie==='tous'?'Réalisations':(CATEGORIES.find(c=>c.slug===categorie)?.titre||'Réalisations');
+  main.innerHTML=`<div class="page-rea">
+    <h1 class="rea-h1 apparait">${titre}</h1>
+    <div class="rea-filtres" role="group" aria-label="Filtrer par catégorie">
+      ${filtres.map(c=>`<button class="${c.slug===categorie?'actif':''}" data-cat="${c.slug}">${c.titre}</button>`).join('')}
     </div>
-    <div class="cartes">${projets.length?projets.map((pr,i)=>`
-      <a class="carte carte-projet apparait" style="animation-delay:${i*.08}s" href="#/projet/${pr.slug}" aria-label="Ouvrir le dossier du projet ${pr.titre}, ${pr.visuels.length} visuel${pr.visuels.length>1?'s':''}">
-        <span class="pile-projet">${pr.visuels.slice(0,3).map(v=>`<img src="${img(v.image)}" alt="" loading="lazy">`).join('')}<span class="badge">${pr.visuels.length}</span></span>
-        <h3>${pr.titre}</h3><p>${pr.description}</p>
-        <span class="contexte">${pr.contexte}</span>
-        ${pr.apercu?'<br><span class="apercu">Prévisualisation</span>':''}${mockupAFaire(pr)?' <span class="mockup-manquant">Mockup à faire</span>':''}
-        <span class="ouvrir-dossier">Ouvrir le dossier →</span>
-      </a>`).join(''):'<p>Aucun projet dans ce contexte pour le moment.</p>'}
+    <div class="rea-filtres rea-contextes" role="group" aria-label="Filtrer par contexte">
+      ${contextes.map(x=>`<button class="${x===contexte?'actif':''}" data-ctx="${x}">${x}</button>`).join('')}
     </div>
-    ${tous.length?'':'<p class="vide">Contenu à venir — rien dans ton Drive pour cette catégorie pour le moment.</p>'}
+    ${grilleProjets(projets)}
     ${footerSimple()}
-  </div>`);
-  main.querySelectorAll('[data-filtre]').forEach(b=>b.addEventListener('click',()=>pageCategorie(slug,b.dataset.filtre)));
-  document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',a.dataset.slug===slug));
+  </div>`;
+  main.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>pageRealisations(b.dataset.cat,contexte)));
+  main.querySelectorAll('[data-ctx]').forEach(b=>b.addEventListener('click',()=>pageRealisations(categorie,b.dataset.ctx)));
+}
+function pageCategorie(slug){
+  if(!CATEGORIES.some(c=>c.slug===slug))return page404();
+  pageRealisations(slug);
 }
 function pageProjet(slug){
   const pr=PROJETS.find(x=>x.slug===slug);
