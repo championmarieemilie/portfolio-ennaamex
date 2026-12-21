@@ -23,7 +23,7 @@ const footerMain=()=>`<footer class="footer-main">
 
 function grilleDossiers(){
   return `<div class="grille">${CATEGORIES.map((c,i)=>{
-    const imgs=[0,1,2].map(n=>c.projets[n%c.projets.length].image);
+    const imgs=c.projets.length?[0,1,2].map(n=>c.projets[n%c.projets.length].image):['salamandre','portrait','salamandre'];
     return `<a class="dossier apparait" style="animation-delay:${.15+i*.08}s" href="#/categorie/${c.slug}" aria-label="Ouvrir la catégorie ${c.titre}">
       <span class="pile">${imgs.map(k=>`<img src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${c.projets.length}</span></span>
       <span class="label">${c.titre}</span></a>`}).join('')}</div>`;
@@ -97,10 +97,11 @@ function pageCategorie(slug,filtre='Tous'){
         <img src="${img(p.image)}" alt="Visuel du projet ${p.titre}" loading="lazy">
         <h3>${p.titre}</h3><p>${p.description}</p>
         <span class="contexte">${p.contexte}</span>
-        ${p.exemple?'<br><span class="exemple">Exemple — à remplacer par ton contenu</span>':''}
+        ${p.apercu?'<br><span class="apercu">Prévisualisation</span>':''}${p.mockup===false?' <span class="mockup-manquant">Mockup à faire</span>':''}
         ${p.lien?`<br><a href="${p.lien}" target="_blank" rel="noopener">Voir le projet ↗</a>`:''}
       </article>`).join(''):'<p>Aucun projet dans ce contexte pour le moment.</p>'}
     </div>
+    ${c.projets.length?'':'<p class="vide">Contenu à venir — rien dans ton Drive pour cette catégorie pour le moment.</p>'}
     ${footerSimple()}
   </div>`);
   main.querySelectorAll('[data-filtre]').forEach(b=>b.addEventListener('click',()=>pageCategorie(slug,b.dataset.filtre)));

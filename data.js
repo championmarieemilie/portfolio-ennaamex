@@ -1,39 +1,38 @@
 /* ============================================================
    CONTENU DU PORTFOLIO — c'est ICI que tu modifies tes projets.
-   Chaque catégorie a : un titre, une description, et ses projets.
-   Chaque projet a : titre, description, contexte
-   ("Personnel", "Cours" ou "Entreprise"), image et lien.
-   Les projets marqués exemple:true sont des exemples en attendant
-   ton Drive : remplace-les par tes vrais projets.
+   Prévisualisation du 21/12/2026 : projets repris de ton Drive,
+   classés par type comme tu les avais rangés. Rien de définitif.
+   Chaque projet : titre, description, contexte ("Personnel",
+   "Cours", "Entreprise" ou "À confirmer"), image (clé dans
+   assets/images.js), mockup:false quand le mockup reste à faire.
    ============================================================ */
 window.CATEGORIES = [
-  { slug:"print", titre:"Print", description:"Pochettes, flyers, affiches et objets imprimés, pensés pour être gardés.",
+  { slug:"print", titre:"Print", description:"Pochettes, flyers, packaging et objets imprimés, pensés pour être gardés.",
     projets:[
-      {titre:"ÉPINE — LYRA", description:"Pochette vinyle, flyer fleur découpée, papier code promo et stickers pour une artiste fictive.", contexte:"Cours", image:"epineRecto", lien:""},
-      {titre:"Flyer fleur découpée", description:"Flyer en papier texturé, découpe à la forme et trou pour l'accrocher au mur.", contexte:"Cours", image:"flyerRecto", lien:""},
-      {titre:"Papier code promo", description:"Carte ronde recto verso glissée dans la pochette.", contexte:"Cours", image:"promo", lien:""}
+      {titre:"ÉPINE — LYRA", description:"Pochette vinyle ouverte, flyer fleur découpée, papier code promo et stickers pour une artiste fictive.", contexte:"Cours", image:"epineGatefold", apercu:true},
+      {titre:"ÉPINE — vinyle blanc", description:"Le disque blanc translucide sort de la pochette rose texturée.", contexte:"Cours", image:"epineVinyle", apercu:true},
+      {titre:"Flyer fleur découpée", description:"Flyer en papier texturé type Canson, découpe à la forme et trou pour l'accrocher au mur.", contexte:"Cours", image:"epineFlyerMockup", apercu:true},
+      {titre:"Saint-Gervais Mont Blanc", description:"Packaging du Baume Relipidant Apaisant 50 ml, étui et tube pompe en studio.", contexte:"À confirmer", image:"saintGervais", apercu:true},
+      {titre:"Saint-Gervais — en situation", description:"Le même packaging mis en scène près d'une fenêtre alpine.", contexte:"À confirmer", image:"saintGervaisAlt", apercu:true},
+      {titre:"Workshop typo — cadavre exquis", description:"Lettres expérimentales réalisées en atelier, photo brute en attendant le mockup.", contexte:"À confirmer", image:"workshopS", apercu:true, mockup:false},
+      {titre:"Workshop typo — lettre J", description:"Autre lettre de la série cadavre exquis, photo brute en attendant le mockup.", contexte:"À confirmer", image:"workshopJ", apercu:true, mockup:false}
     ]},
   { slug:"web", titre:"Web", description:"Sites et interfaces, du prototype à la page publiée.",
     projets:[
-      {titre:"Projet web à venir", description:"Exemple en attendant ton contenu : ton prochain projet web prendra cette place.", contexte:"Personnel", image:"epineVerso", lien:"", exemple:true},
-      {titre:"Prototype d'application", description:"Exemple : maquettes et parcours utilisateur réalisés en cours.", contexte:"Cours", image:"flyerVerso", lien:"", exemple:true}
+      {titre:"Mama Shelter", description:"Visuel fictif Mama Shelter, fichier vectoriel brut en attendant le mockup écran.", contexte:"À confirmer", image:"mamaShelter", apercu:true, mockup:false}
     ]},
   { slug:"video", titre:"Vidéo", description:"Montage, motion et formats courts pour les réseaux.",
-    projets:[
-      {titre:"Vidéo à venir", description:"Exemple en attendant ton contenu : ta prochaine vidéo prendra cette place.", contexte:"Personnel", image:"flyerVerso", lien:"", exemple:true}
-    ]},
+    projets:[]},
   { slug:"photographie", titre:"Photographie", description:"Séries personnelles et travaux de cours, argentique et numérique.",
-    projets:[
-      {titre:"Série photo en cours", description:"Exemple : ta série de cours en préparation arrivera ici.", contexte:"Cours", image:"coeur", lien:"", exemple:true},
-      {titre:"Photos personnelles", description:"Exemple : les photos dont tu es fière, même anciennes, ont leur place ici.", contexte:"Personnel", image:"epineRecto", lien:"", exemple:true}
-    ]},
+    projets:[]},
   { slug:"playground", titre:"Playground", description:"Expérimentations, essais typographiques et objets faits main.",
     projets:[
-      {titre:"Stickers ÉPINE", description:"Cœur barbelé découpé à la forme, vinyle mat.", contexte:"Personnel", image:"coeur", lien:""}
+      {titre:"Stickers ÉPINE", description:"Cœur barbelé, bouche en trame et fleur, découpés à la forme, posés sur un ordinateur.", contexte:"Cours", image:"epineStickers", apercu:true}
     ]},
   { slug:"preferes", titre:"Préférés", description:"La sélection dont je suis la plus fière, tous terrains confondus.",
     projets:[
-      {titre:"ÉPINE — LYRA", description:"Direction artistique complète : pochette, flyer, code promo, stickers.", contexte:"Cours", image:"epineRecto", lien:""},
-      {titre:"Flyer fleur découpée", description:"L'objet qu'on accroche au lieu de le jeter.", contexte:"Cours", image:"flyerRecto", lien:""}
+      {titre:"ÉPINE — LYRA", description:"Direction artistique complète : pochette, flyer, code promo, stickers.", contexte:"Cours", image:"epineGatefold", apercu:true},
+      {titre:"Saint-Gervais Mont Blanc", description:"Packaging cosmétique, étui et tube en studio minimaliste.", contexte:"À confirmer", image:"saintGervais", apercu:true},
+      {titre:"Flyer fleur découpée", description:"L'objet qu'on accroche au lieu de le jeter.", contexte:"Cours", image:"epineFlyerMockup", apercu:true}
     ]}
 ];
