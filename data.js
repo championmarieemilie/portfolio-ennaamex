@@ -29,16 +29,21 @@ window.PROJETS = [
     ]},
   { slug:"workshop-typo-cadavre-exquis", titre:"Workshop typo — cadavre exquis", contexte:"À confirmer", apercu:true,
     categories:["print"],
-    description:"Lettres expérimentales réalisées en atelier typographie, cadavre exquis. Photos brutes en attendant les mockups.",
+    description:"Édition réalisée en atelier typographie, cadavre exquis : « À vos risques et périls », lettres expérimentales S et J scannées.",
     visuels:[
-      {image:"workshopS", legende:"Lettre S, photo brute", mockup:false},
-      {image:"workshopJ", legende:"Lettre J, photo brute", mockup:false}
+      {image:"workshopScan1", legende:"Couverture scannée, À vos risques et périls"},
+      {image:"workshopScan2", legende:"Pages intérieures scannées, lettres S et J"},
+      {image:"workshopS", legende:"Lettre S"},
+      {image:"workshopJ", legende:"Lettre J"}
     ]},
   { slug:"mama-shelter", titre:"Mama Shelter", contexte:"À confirmer", apercu:true,
-    categories:["web"],
-    description:"Visuel fictif Mama Shelter. Fichier vectoriel brut en attendant le mockup écran.",
+    categories:["print"],
+    description:"Blason fictif Mama Shelter Annecy, Pont des Amours, maisons colorées et cygne, décliné en affiche encadrée, carte-clé de chambre et porte-clé souvenir.",
     visuels:[
-      {image:"mamaShelter", legende:"Visuel vectoriel brut", mockup:false}
+      {image:"mamaAffiche", legende:"Affiche encadrée, blason Annecy"},
+      {image:"mamaCarteCle", legende:"Carte-clé de chambre"},
+      {image:"mamaPorteCle", legende:"Porte-clé souvenir"},
+      {image:"mamaShelter", legende:"Blason vectoriel"}
     ]}
 ];
 
