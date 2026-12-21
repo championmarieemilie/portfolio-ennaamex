@@ -74,7 +74,7 @@ function pageHome(){
             <p class="role">Brand Content Manager et graphiste</p>
           </div>
         </div>
-        <p class="presentation">Je suis Brand Content Manager et graphiste. Je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Je ne suis pas vidéaste. Mon terrain, ce sont les contenus qui vivent sur les plateformes, à travers des projets personnels, de cours et en entreprise.</p>
+        <p class="presentation">Je suis Brand Content Manager et graphiste. Je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Mon terrain, ce sont les contenus qui vivent sur les plateformes, à travers des projets personnels, de cours et en entreprise.</p>
         <p class="presentation">J’apporte aussi un regard stratégique sur la création et la diffusion de contenus. Annecy, bientôt Lyon.</p>
       </aside>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
@@ -264,7 +264,7 @@ function pageAPropos(){
     <span class="tag apparait">À propos</span>
     <h1 class="apparait" style="animation-delay:.1s">Brand Content Manager et graphiste, collectionneuse d'univers.</h1>
     <div class="texte apparait" style="animation-delay:.2s">
-      <p>Je m'appelle Marie-Emilie Champion, Ennaamex comme nom de créatrice. En bachelor création numérique à MyDigitalSchool, je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Je ne suis pas vidéaste. Mon terrain, ce sont les contenus qui vivent sur les plateformes.</p>
+      <p>Je m'appelle Marie-Emilie Champion, Ennaamex comme nom de créatrice. En bachelor création numérique à MyDigitalSchool, je crée des univers print, web et photographie, ainsi que des vidéos courtes pensées pour les réseaux sociaux. Mon terrain, ce sont les contenus qui vivent sur les plateformes.</p>
       <p>Basée à Annecy, bientôt à Lyon, je cherche une alternance où mettre cette polyvalence au service d'une équipe. Ma salamandre en pointillisme est ma signature : un animal qui traverse le feu sans brûler.</p>
       <p><em>Texte à personnaliser avec tes mots.</em></p>
     </div>
