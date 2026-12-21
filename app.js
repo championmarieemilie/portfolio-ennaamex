@@ -234,6 +234,17 @@ function route(){
   window.scrollTo(0,0);
 }
 
+
+/* Header : fond du background dès qu'on descend, transparent en haut */
+const headerEl=document.querySelector('.header');
+let headerTick=false;
+function majHeader(){
+  headerEl.classList.toggle('header-scroll',window.scrollY>8);
+  headerTick=false;
+}
+addEventListener('scroll',()=>{if(!headerTick){headerTick=true;requestAnimationFrame(majHeader)}},{passive:true});
+majHeader();
+
 /* Menu plein écran (bouton MENU du header, comme le modèle Studio Base) */
 const menuBtn=document.getElementById('menu-btn');
 const menuPlein=document.getElementById('menu-plein');
