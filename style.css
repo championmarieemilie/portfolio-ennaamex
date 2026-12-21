@@ -426,3 +426,9 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
  .phrase{width:100%}
  .section-foldex .rail{padding-inline:18px}
 }
+
+/* Aperçu dossiers accueil : visuels seuls, aucun nom */
+.apercu-projets{width:230px;padding:18px 16px}
+.apercu-miniatures{height:112px;margin-bottom:0}
+.apercu-miniatures img{width:112px;height:112px}
+@media(max-width:900px){.apercu-projets{width:auto}}

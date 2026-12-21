@@ -32,10 +32,8 @@ function grilleDossiers(){
       <span class="pile">${imgs.map(k=>`<img src="${img(k)}" alt="" loading="lazy">`).join('')}<span class="badge">${projets.length}</span></span>
       <span class="label">${c.titre}</span></a>`}).join('')}</div>`;
 }
-const apercuProjets=(titre,items)=>`<span class="apercu-projets" role="tooltip">
-  <span class="apercu-titre">${titre}</span>
+const apercuProjets=(titre,items)=>`<span class="apercu-projets" aria-hidden="true">
   <span class="apercu-miniatures">${items.slice(0,3).map((it,i)=>`<img src="${img(it.image)}" alt="" loading="lazy" style="--i:${i}">`).join('')}</span>
-  <span class="apercu-noms">${items.length?items.map(it=>`<span>${it.titre}</span>`).join(''):'<span>Contenu à venir</span>'}</span>
 </span>`;
 const dossierApple=(href,label,items=[])=>`<span class="dossier-wrap">
   <a class="dossier-apple" href="${href}" aria-label="Ouvrir ${label}${items.length?' : '+items.map(i=>i.titre).join(', '):''}" aria-haspopup="true">
