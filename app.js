@@ -41,6 +41,28 @@ const dossierApple=(href,label,items=[])=>`<span class="dossier-wrap">
   <span class="folder-label">${label}</span></a>
   ${apercuProjets(label,items)}</span>`;
 const itemsCategorie=slug=>projetsDe(slug).map(pr=>({titre:pr.titre,image:couverture(pr)}));
+const projetPrefere=(pr,i)=>`<article class="projet-grand apparait${i%2?' inverse':''}" style="animation-delay:${i*.1}s">
+  <a class="projet-grand-visuel" href="#/projet/${pr.slug}" aria-label="Ouvrir le dossier du projet ${pr.titre}">
+    <img src="${img(couverture(pr))}" alt="${pr.titre} — ${pr.visuels[0].legende}" loading="lazy">
+  </a>
+  <div class="projet-grand-texte">
+    <p class="projet-grand-meta"><span class="contexte">${pr.contexte}</span></p>
+    <h2>${pr.titre}</h2>
+    <p>${pr.description}</p>
+    <a class="ouvrir-dossier" href="#/projet/${pr.slug}">Ouvrir le dossier →</a>
+  </div>
+</article>`;
+const sectionBasseHome=()=>`<section class="section-basse" aria-label="Projets préférés et parcours">
+  <div class="section-basse-inner">
+    <p class="section-basse-label">Projets préférés</p>
+    ${PROJETS.filter(pr=>pr.preferes).map(projetPrefere).join('')}
+    <div class="bande-parcours apparait">
+      <p class="bande-parcours-titre">Brand Content Manager et graphiste</p>
+      <p>Print, web, vidéo, photographie. Bachelor création numérique à MyDigitalSchool, basée à Annecy, bientôt à Lyon — en recherche d'alternance.</p>
+    </div>
+    ${footerSimple()}
+  </div>
+</section>`;
 function pageHome(){
   main.innerHTML=`
     <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
@@ -64,18 +86,7 @@ function pageHome(){
       </aside>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>
-    <section class="section-foldex" aria-label="Réalisations par catégorie">
-      ${railHTML()}
-      <div class="foldex-main"><div class="wrap">
-        <section class="centre">
-          <span class="tag apparait">Bonjour, moi c'est Ennaamex</span>
-          <h1 class="apparait" style="animation-delay:.1s">Je crée des univers visuels clairs, utiles et pleins de caractère.</h1>
-          <p class="soustitre apparait" style="animation-delay:.2s">Print, web, vidéo, photographie : ouvre un dossier pour découvrir mes projets personnels, de cours et en entreprise.</p>
-        </section>
-        ${grilleDossiers()}
-        ${footerSimple()}
-      </div></div>
-    </section>`;
+    ${sectionBasseHome()}`;
   if(matchMedia('(hover:none)').matches){
     main.querySelectorAll('.dossier-wrap').forEach(w=>{
       w.querySelector('.dossier-apple').addEventListener('click',e=>{
