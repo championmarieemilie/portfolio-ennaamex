@@ -493,3 +493,8 @@ body.visionneuse-ouverte{overflow:hidden}
  .visionneuse-legende{padding-inline:58px}
 }
 @media(prefers-reduced-motion:reduce){.visionneuse,.galerie-ouvrir img{transition:none}}
+
+/* Typographie paragraphe d'Ennaamex : Sora (Drive), Regular lisible */
+body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,.qui-je-suis .presentation,.rea-vide,input,select,textarea{font-family:"Sora","Helvetica Neue",Helvetica,Arial,sans-serif}
+.qui-je-suis .presentation{font-weight:400;letter-spacing:-.01em}
+.qui-je-suis .role{font-weight:400}
