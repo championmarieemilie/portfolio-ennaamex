@@ -1,7 +1,22 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const img=k=>window.IMAGES[k]||'';
+const VERSION_VISUELS='20261221-1248-hd';
+const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
+const scriptsVisuels={};
+function chargerVisuels(type,slug){
+  const cle=type+'-'+slug;
+  if(!scriptsVisuels[cle])scriptsVisuels[cle]=new Promise(resolve=>{
+    const sc=document.createElement('script');
+    sc.src='assets/images-'+type+'-'+slug+'.js?v='+VERSION_VISUELS;
+    sc.onload=()=>resolve(true);sc.onerror=()=>resolve(false);
+    document.head.appendChild(sc);
+  });
+  return scriptsVisuels[cle];
+}
+function chargerHDProjet(pr){
+  return Promise.all(pr.visuels.map(v=>chargerVisuels('hd',pr.slug+'-'+v.image)));
+}
 const projetsDe=slug=>PROJETS.filter(pr=>slug==='preferes'?pr.preferes:pr.categories.includes(slug));
 const couverture=pr=>pr.visuels[0].image;
 const mockupAFaire=pr=>pr.visuels.some(v=>v.mockup===false);
@@ -131,7 +146,7 @@ function pageProjet(slug){
     <div class="galerie-projet">${pr.visuels.map((v,i)=>`
       <figure class="apparait" style="animation-delay:${i*.08}s">
         <button class="galerie-ouvrir" type="button" data-visionneuse="${i}" aria-label="Agrandir l’image : ${v.legende}">
-          <img draggable="false" src="${img(v.image)}" alt="${pr.titre} — ${v.legende}" loading="lazy">
+          <img draggable="false" data-image="${v.image}" src="${img(v.image)}" alt="${pr.titre} — ${v.legende}" loading="lazy" decoding="async">
         </button>
         <figcaption>${v.legende}${v.mockup===false?' <span class="mockup-manquant">Mockup à faire</span>':''}</figcaption>
       </figure>`).join('')}
@@ -139,7 +154,14 @@ function pageProjet(slug){
     ${footerSimple()}
   </div>`);
   document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',a.dataset.slug===cat.slug));
-  main.querySelectorAll('[data-visionneuse]').forEach(b=>b.addEventListener('click',()=>ouvrirVisionneuse(pr,Number(b.dataset.visionneuse),b)));
+  main.querySelectorAll('[data-visionneuse]').forEach(b=>{
+    b.addEventListener('click',()=>ouvrirVisionneuse(pr,Number(b.dataset.visionneuse),b));
+    b.addEventListener('mouseenter',()=>chargerHDProjet(pr),{once:true});
+    b.addEventListener('focus',()=>chargerHDProjet(pr),{once:true});
+  });
+  chargerVisuels('projet',pr.slug).then(()=>{
+    main.querySelectorAll('img[data-image]').forEach(im=>{const src=img(im.dataset.image);if(src&&im.getAttribute('src')!==src)im.src=src;});
+  });
 }
 
 /* Visionneuse plein écran des visuels de projet + protection anti-téléchargement direct */
@@ -181,6 +203,11 @@ function majVisionneuse(){
   const v=visionneuseProjet.visuels[visionneuseIndex];
   const image=visionneuse.querySelector('.visionneuse-image');
   image.src=img(v.image);
+  const projetAffiche=visionneuseProjet,indexAffiche=visionneuseIndex;
+  chargerHDProjet(projetAffiche).then(()=>{
+    const hd=window.IMAGES_HD&&window.IMAGES_HD[v.image];
+    if(hd&&visionneuseProjet===projetAffiche&&visionneuseIndex===indexAffiche&&!visionneuse.hidden)image.src=hd;
+  });
   image.alt=visionneuseProjet.titre+' — '+v.legende;
   const total=visionneuseProjet.visuels.length;
   visionneuse.querySelector('.visionneuse-legende').textContent=
