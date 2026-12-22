@@ -1,7 +1,7 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const VERSION_VISUELS='20261222-1615-stgervais-original';
+const VERSION_VISUELS='20261222-1616-footer-unique';
 const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
 const scriptsVisuels={};
 function chargerVisuels(type,slug){
@@ -24,19 +24,11 @@ const mockupAFaire=pr=>pr.visuels.some(v=>v.mockup===false);
 const railHTML=()=>`<aside class="rail" aria-label="Présentation et catégories">
   <p class="intro">Brand Content Manager et graphiste. Print, web, photographie et vidéos courtes pour les réseaux sociaux. Projets personnels, de cours et en entreprise.</p>
   <nav class="pills" aria-label="Catégories">${CATEGORIES.map(c=>`<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${c.titre}</a>`).join('')}</nav>
-  <div class="rail-foot"><span>© 2027 Ennaamex</span><a href="#/realisations">Index</a></div>
 </aside>`;
 const layout=inner=>`<div class="layout">${railHTML()}<div class="main-inner">${inner}</div></div>`;
-const footerSimple=()=>`<footer class="footer-simple">
+const footerSite=()=>`<footer class="footer-simple">
   <span><strong>aa</strong> Ennaamex</span>
   <nav><a href="#/realisations">Réalisations</a><a href="#/a-propos">À propos</a><a href="#/contact">Contact</a><a href="#/mentions-legales">Mentions légales</a></nav>
-</footer>`;
-const footerMain=()=>`<footer class="footer-main">
-  <span class="dispo">Disponible pour une alternance</span>
-  <h2>Ton prochain projet, clairement organisé.</h2>
-  <a class="btn-contact" href="#/contact">Me contacter ↗</a>
-  <div class="bas"><span>© 2027 Ennaamex — Annecy → Lyon</span>
-  <nav><a href="#/realisations">Réalisations</a><a href="#/a-propos">À propos</a><a href="#/contact">Contact</a><a href="#/mentions-legales">Mentions légales</a></nav></div>
 </footer>`;
 
 function grilleDossiers(){
@@ -79,7 +71,7 @@ function pageHome(){
       </aside>
       <a class="phrase" href="#/realisations">Sublimer vos idées à travers des univers uniques <span class="fleche" aria-hidden="true">→</span></a>
     </section>
-    <div class="home-footer">${footerSimple()}</div>`;
+`;
   if(matchMedia('(hover:none)').matches){
     main.querySelectorAll('.dossier-wrap').forEach(w=>{
       w.querySelector('.dossier-apple').addEventListener('click',e=>{
@@ -121,7 +113,6 @@ function pageRealisations(categorie='tous',contexte='Tous'){
       ${contextes.map(x=>`<button class="${x===contexte?'actif':''}" data-ctx="${x}">${x}</button>`).join('')}
     </div>
     ${grilleProjets(projets)}
-    ${footerSimple()}
   </div>`;
   main.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>pageRealisations(b.dataset.cat,contexte)));
   main.querySelectorAll('[data-ctx]').forEach(b=>b.addEventListener('click',()=>pageRealisations(categorie,b.dataset.ctx)));
@@ -151,7 +142,6 @@ function pageProjet(slug){
         <figcaption>${v.legende}${v.mockup===false?' <span class="mockup-manquant">Mockup à faire</span>':''}</figcaption>
       </figure>`).join('')}
     </div>
-    ${footerSimple()}
   </div>`);
   document.querySelectorAll('.pills a').forEach(a=>a.classList.toggle('actif',a.dataset.slug===cat.slug));
   main.querySelectorAll('[data-visionneuse]').forEach(b=>{
@@ -273,7 +263,6 @@ function pageAPropos(){
       <div class="contexte-carte"><h3>Cours</h3><p>Projets de bachelor menés jusqu'à l'impression et la présentation orale.</p></div>
       <div class="contexte-carte"><h3>Entreprise</h3><p>Communication et graphisme en contexte réel, avec de vraies contraintes.</p></div>
     </div>
-    ${footerSimple()}
   </div>`);
 }
 function pageContact(){
@@ -289,7 +278,6 @@ function pageContact(){
       <button class="envoyer" type="submit">Envoyer le message ↗</button>
       <p style="color:var(--gray);font-size:15px">Réponse sous 2 jours ouvrés en général. Le formulaire ouvre ton application e-mail.</p>
     </form>
-    ${footerMain()}
   </div>`);
   document.getElementById('form-contact').addEventListener('submit',e=>{
     e.preventDefault();const f=new FormData(e.target);
@@ -308,7 +296,6 @@ function pageMentions(){
       <p><strong>Données personnelles :</strong> ce site ne dépose pas de cookies de suivi. Le formulaire de contact ouvre votre application e-mail ; aucune donnée n'est collectée par le site.</p>
       <p><em>À compléter : adresse e-mail de contact et, le cas échéant, numéro SIRET.</em></p>
     </div>
-    ${footerSimple()}
   </div>`);
 }
 function page404(){
@@ -316,7 +303,6 @@ function page404(){
     <span class="tag">404</span><h1>Page introuvable</h1>
     <p class="soustitre">Cette page n'existe pas, mais les dossiers, eux, sont bien là.</p>
     <p style="margin-top:34px"><a class="btn-contact" href="#/">Retour à l'accueil</a></p>
-    ${footerMain()}
   </div>`);
 }
 function route(){
@@ -360,6 +346,7 @@ menuBtn.addEventListener('click',()=>{
 });
 menuPlein.querySelectorAll('a').forEach(a=>a.addEventListener('click',fermerMenu));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menuPlein.hidden){fermerMenu();menuBtn.focus()}});
+document.getElementById('footer-site').innerHTML=footerSite();
 addEventListener('hashchange',route);route();
 
 /* Bascule mode sombre / clair, choix mémorisé */

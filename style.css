@@ -42,8 +42,6 @@ body.menu-ouvert{overflow:hidden}
 .pills a{background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:12px;font-size:16px;transition:transform .35s ease,background .35s ease,color .35s ease}
 .pills a:hover{background:var(--accent);transform:translateY(-2px)}
 .pills a.actif{background:var(--accent)}
-.rail-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font-size:15px;color:var(--gray)}
-.rail-foot a:hover{color:var(--accent)}
 /* Contenu droite centré */
 .main{min-width:0}
 .main-inner{flex:1;min-width:0;padding:24px 48px 0}
@@ -108,31 +106,22 @@ button.envoyer:hover{background:var(--accent)}
 .footer-simple{border-top:1px solid var(--line);margin-top:90px;padding:30px 0 44px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:16px}
 .footer-simple nav{display:flex;gap:28px;flex-wrap:wrap}
 .footer-simple a:hover{color:var(--accent)}
-.footer-main{background:var(--ink);color:var(--on-ink);border-radius:28px;padding:64px 56px 40px;margin:80px 0 48px}
-.footer-main .dispo{display:inline-block;background:var(--accent);border-radius:99px;padding:7px 18px;font-size:14px;font-weight:600}
-.footer-main h2{margin:26px 0 30px;max-width:560px}
-.footer-main .btn-contact{background:var(--footer-btn-bg);color:var(--footer-btn-ink)}
-.footer-main .bas{border-top:1px solid #3a3a3a;margin-top:52px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#bdbdbd;font-size:15px}
-.footer-main .bas nav{display:flex;gap:24px;flex-wrap:wrap}
-.footer-main a:hover{color:var(--accent)}
 /* Apparition fondu + montée, comme la template */
 .apparait{opacity:0;transform:translateY(18px);animation:monte .7s ease-in-out forwards}
 @keyframes monte{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.apparait{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 /* Mobile */
 @media(max-width:900px){
- .layout,.section-foldex{display:block}.rail{position:static;width:auto;height:auto;margin-top:0;padding:24px 24px 0;overflow:visible}.rail-foot{display:none}.intro{max-width:none}.pills{max-width:none;margin-top:26px}
+ .layout,.section-foldex{display:block}.rail{position:static;width:auto;height:auto;margin-top:0;padding:24px 24px 0;overflow:visible}.intro{max-width:none}.pills{max-width:none;margin-top:26px}
  .main-inner,.foldex-main{padding:24px 24px 0}.logo{left:20px}.logo img{width:44px;height:63px}.header-actions{right:16px;gap:12px}.nav-centre{display:none}
  h1{font-size:42px}.ouverture{height:100svh;min-height:640px}.ouverture::before{background-size:min(520px,86vw) auto;background-position:58% 120px}.ouverture-texte{left:24px;max-width:300px}.ouverture .nom{font-size:23px}.ouverture .marque{font-size:44px}.ouverture .metier{font-size:17px}.phrase{white-space:normal;text-align:center;width:calc(100% - 32px);height:auto;min-height:40px;padding:10px 16px;bottom:20px}.menu-plein nav a{font-size:34px}
  .grille{grid-template-columns:1fr 1fr;gap:52px 20px;margin-top:60px}.pile{width:170px;height:166px}
- .cartes,.contextes{grid-template-columns:1fr}.footer-main{padding:44px 28px 32px}
-}
+ .cartes,.contextes{grid-template-columns:1fr}}
 @media(max-width:480px){.grille{grid-template-columns:1fr}}
 
 /* Typographies Ennaamex : Clash Display titres, Sora paragraphes, Geist Mono boutons/navigation/tags */
 h1,h2,h3,.logo,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"Clash Display","Sora",sans-serif}
-.nav-centre a,.menu-btn,.btn-contact,.pills a,.tag,.filtres button,button.envoyer,.contexte,.rail-foot,.footer-simple nav,.footer-main .bas nav,.badge{font-family:"Geist Mono",ui-monospace,monospace}
-
+.nav-centre a,.menu-btn,.btn-contact,.pills a,.tag,.filtres button,button.envoyer,.contexte,.footer-simple nav,.badge{font-family:"Geist Mono",ui-monospace,monospace}
 @media(max-width:1200px) and (min-width:901px){.ouverture::before{background-size:min(520px,50vw) auto;background-position:44vw center}.ouverture-texte{left:60px}}
 
 
@@ -140,7 +129,7 @@ h1,h2,h3,.logo,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"C
 /* Grands liens du menu plein écran et titres : Clash Display, comme la capture */
 .menu-plein nav:not(.menu-categories) a{font-family:"Clash Display","Sora",sans-serif;font-size:clamp(44px,6vw,68px);font-weight:600;letter-spacing:-.035em;line-height:1.02;text-transform:uppercase;transition:color .3s ease,transform .35s cubic-bezier(.2,.8,.25,1.2),letter-spacing .35s ease}
 .menu-plein nav:not(.menu-categories) a:hover,.menu-plein nav:not(.menu-categories) a:focus-visible{color:var(--accent);transform:translateX(10px) scale(1.03);letter-spacing:-.015em}
-h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label,.footer-main h2{font-family:"Clash Display","Sora",sans-serif}
+h1,h2,h3,.ouverture .nom,.ouverture .marque,.dossier .label{font-family:"Clash Display","Sora",sans-serif}
 /* Choix / catégories : Geist Mono */
 .menu-plein .menu-categories a,.pills a,.filtres button{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-weight:500}
 .menu-plein .menu-categories a:hover,.pills a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 22px var(--shadow)}
@@ -233,7 +222,7 @@ body{font-size:15px}
 .menu-plein nav:not(.menu-categories) a{font-size:clamp(38px,5.1vw,58px)}
 .menu-plein .menu-categories a{font-size:14px;padding:8px 15px;border-radius:10px}
 .layout{margin-top:88px}.rail{top:88px;height:calc(100vh - 88px);padding:42px 34px 30px}
-:root{--rail:300px}.intro{font-size:16px;max-width:244px}.pills{margin-top:36px;max-width:252px}.pills a{font-size:14px;padding:8px 14px;border-radius:10px}.rail-foot{font-size:13px}
+:root{--rail:300px}.intro{font-size:16px;max-width:244px}.pills{margin-top:36px;max-width:252px}.pills a{font-size:14px;padding:8px 14px;border-radius:10px}
 .main-inner{padding:20px 42px 0}.foldex-main{padding:58px 42px 0}.wrap{max-width:780px}
 .tag{font-size:13px;padding:6px 15px}h1{font-size:49px;margin:22px 0 15px}h2{font-size:36px}h3{font-size:17px}.soustitre{font-size:16px;max-width:452px}
 .ouverture.croquis{grid-template-columns:205px 1fr 278px;gap:36px;padding:116px 54px 96px;min-height:640px}
@@ -244,8 +233,7 @@ body{font-size:15px}
 .grille{gap:54px 36px;margin:76px 0 34px}.pile{width:196px;height:192px}.badge{width:32px;height:32px;top:-14px;right:-14px;font-size:14px}.dossier .label{font-size:17px;margin-top:25px}
 .filtres button{font-size:13px;padding:7px 15px}.cartes{gap:38px 28px;margin:38px 0}.carte p{font-size:14px}.contexte{font-size:11px}.texte p{font-size:16px}.contexte-carte{padding:22px}.contexte-carte p{font-size:14px}
 .btn-contact{font-size:14px;padding:11px 22px}label{font-size:14px}input,select,textarea{padding:12px 14px}button.envoyer{padding:14px 29px}
-.footer-simple{font-size:14px;margin-top:76px;padding:26px 0 38px}.footer-main{padding:54px 48px 34px;margin:68px 0 42px}.footer-main .bas{font-size:13px;margin-top:44px;padding-top:20px}
-@media(max-width:1100px){.ouverture.croquis{grid-template-columns:168px 1fr 240px;padding:108px 28px 96px;gap:24px}.dossier-apple{width:112px}}
+.footer-simple{font-size:14px;margin-top:76px;padding:26px 0 38px}@media(max-width:1100px){.ouverture.croquis{grid-template-columns:168px 1fr 240px;padding:108px 28px 96px;gap:24px}.dossier-apple{width:112px}}
 @media(max-width:900px){.header{height:82px}.logo{left:18px}.logo img{width:40px;height:57px}.header-actions{right:14px}.theme-btn{width:38px;height:38px}.menu-plein{inset:82px 0 0 0}.menu-plein nav:not(.menu-categories) a{font-size:36px}h1{font-size:36px}.ouverture.croquis{padding:104px 22px 92px;min-height:100svh}.salamandre-centre{height:290px;width:100%}.dossier-apple{width:90px}.folder-icon{width:72px;height:54px}.phrase{width:calc(100% - 28px);min-height:36px;padding:9px 14px;bottom:18px}.grille{gap:44px 18px;margin-top:52px}.pile{width:146px;height:142px}.main-inner,.foldex-main{padding:20px 20px 0}.rail{padding:20px 20px 0}}
 
 /* Home centrée horizontalement : blocs latéraux poussés vers les côtés, header inchangé */
@@ -281,14 +269,12 @@ input,select,textarea{width:100%;min-width:0}
  .pills a,.menu-plein .menu-categories a,.filtres button{display:inline-flex;align-items:center;min-height:44px}
  .btn-contact,button.envoyer{min-height:44px}
  .cartes{grid-template-columns:repeat(2,1fr)}
- .footer-main h2{font-size:32px}
-}
+ }
 @media(max-width:640px){
  .cartes,.contextes{grid-template-columns:1fr}
  .grille{grid-template-columns:1fr 1fr;gap:42px 16px}
  .pile{width:min(146px,38vw);height:min(142px,37vw)}
- .footer-main{padding:42px 24px 30px;border-radius:22px}
- .footer-simple{flex-direction:column;gap:18px}
+  .footer-simple{flex-direction:column;gap:18px}
  .menu-plein{gap:34px;justify-content:flex-start;padding-top:44px}
  .menu-plein nav:not(.menu-categories) a{font-size:34px}
 }
@@ -433,11 +419,10 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
 .apercu-miniatures img{width:112px;height:112px}
 @media(max-width:900px){.apercu-projets{width:auto}}
 
-/* Home sans section basse : accueil puis footer simple */
-.home-footer{width:min(1400px,100%);margin-inline:auto;padding:0 36px}
-.home-footer .footer-simple{margin-top:0}
-@media(max-width:900px){.home-footer{padding-inline:22px}}
-@media(max-width:640px){.home-footer{padding-inline:18px}}
+/* Footer unique, identique sur toutes les pages, sans section basse redondante */
+.footer-site{width:min(1400px,100%);margin-inline:auto;padding:0 36px}
+@media(max-width:900px){.footer-site{padding-inline:22px}}
+@media(max-width:640px){.footer-site{padding-inline:18px}}
 
 /* Réalisations : grille de visuels épurée */
 .page-rea{width:min(1240px,100%);margin:0 auto;padding:148px 48px 0}
