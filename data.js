@@ -28,7 +28,7 @@ window.PROJETS = [
       {image:"saintGervaisAlt", legende:"Tube visible dans l'étui, à travers la fenêtre transparente"},
       {image:"saintGervaisClair", legende:"Mockup studio fond clair, tube et étui fermé"}
     ]},
-  { slug:"workshop-typo-cadavre-exquis", titre:"Workshop typo — cadavre exquis", contexte:"À confirmer", apercu:true,
+  { slug:"workshop-typo-cadavre-exquis", titre:"Workshop typo — cadavre exquis", contexte:"Cours", apercu:true,
     categories:["print"],
     description:"Édition réalisée en atelier typographie, cadavre exquis : « À vos risques et périls », lettres expérimentales S et J scannées.",
     visuels:[
@@ -37,7 +37,7 @@ window.PROJETS = [
       {image:"workshopS", legende:"Lettre S"},
       {image:"workshopJ", legende:"Lettre J"}
     ]},
-  { slug:"mama-shelter", titre:"Mama Shelter", contexte:"À confirmer", apercu:true,
+  { slug:"mama-shelter", titre:"Mama Shelter", contexte:"Cours", apercu:true,
     categories:["print"],
     description:"Blason fictif Mama Shelter Annecy, Pont des Amours, maisons colorées et cygne, décliné en affiche encadrée, carte-clé de chambre et porte-clé souvenir.",
     visuels:[
