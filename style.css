@@ -503,3 +503,13 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 .projet-entete{max-width:none}
 .projet-entete .soustitre{max-width:none;width:100%;text-align:right;margin-left:0;line-height:1.6}
 @media(max-width:640px){.projet-entete .soustitre{font-size:15px;line-height:1.65}}
+
+/* Galerie projet : échelle respectée, aucun recadrage (22/12/2026)
+   Cadre portrait commun 3/4, même hauteur pour tous les visuels ;
+   l'image entière tient dedans à son ratio natif (contain). */
+.galerie-projet{align-items:start}
+.galerie-projet figure{min-width:0}
+.galerie-projet .galerie-ouvrir{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:var(--surface);border:4px solid var(--surface);box-shadow:0 8px 24px var(--shadow)}
+.galerie-projet img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:10px;box-shadow:none;background:transparent}
+.galerie-projet .galerie-ouvrir:hover img,.galerie-projet .galerie-ouvrir:focus-visible img{transform:none}
+@media(max-width:560px){.galerie-projet .galerie-ouvrir{aspect-ratio:3/4}}
