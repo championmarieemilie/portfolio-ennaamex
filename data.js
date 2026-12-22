@@ -24,7 +24,7 @@ window.PROJETS = [
     categories:["print"],
     description:"Projet fictif de redesign packaging pour la marque Saint-Gervais Mont Blanc, autour du Baume Relipidant Apaisant 50 ml. Deux propositions sont présentées : une version fermée, sans ouverture, et une version avec ouverture, dont la fenêtre transparente révèle une forêt de sapins imprimée à l'intérieur de l'étui. L'ordre créatif : sortir des codes froids et cliniques de la parapharmacie en activant l'héritage alpin de la marque, au pied du Mont-Blanc, tout en gardant la caution dermatologique. Le blanc dominant, les bleus thermals et les verts forêt et peps traduisent l'eau thermale, les glaciers et la naturalité. Tube airless 50 ml, carton certifié FSC ou PEFC, encres végétales, vernis à l'eau et film cellulosique biodégradable pour la fenêtre.",
     visuels:[
-      {image:"saintGervais", legende:"Mockup studio fond vert forêt, tube avancé au premier plan, étui à fenêtre transparente en arrière-plan"},
+      {image:"saintGervais", legende:"Mockup studio fond vert forêt, tube et étui à fenêtre transparente"},
       {image:"saintGervaisAlt", legende:"Tube visible dans l'étui, à travers la fenêtre transparente"},
       {image:"saintGervaisClair", legende:"Mockup studio fond clair, tube et étui fermé"}
     ]},
