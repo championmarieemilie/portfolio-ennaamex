@@ -1,7 +1,7 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const VERSION_VISUELS='20261222-1727-cookie-petit';
+const VERSION_VISUELS='20261222-1751-cookie-retour';
 const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
 const scriptsVisuels={};
 function chargerVisuels(type,slug){
@@ -28,7 +28,7 @@ const railHTML=()=>`<aside class="rail" aria-label="Présentation et catégories
 const layout=inner=>`<div class="layout">${railHTML()}<div class="main-inner">${inner}</div></div>`;
 const footerSite=()=>`<footer class="footer-simple">
   <span><strong>aa</strong> Ennaamex</span>
-  <nav><a href="#/realisations">Réalisations</a><a href="#/a-propos">À propos</a><a href="#/contact">Contact</a><a href="#/mentions-legales">Mentions légales</a></nav>
+  <nav><a href="#/realisations">Réalisations</a><a href="#/a-propos">À propos</a><a href="#/contact">Contact</a><a href="#/mentions-legales">Mentions légales</a><button class="footer-cookies" id="footer-cookies" type="button">Cookies</button></nav>
 </footer>`;
 
 function grilleDossiers(){
@@ -350,6 +350,7 @@ menuBtn.addEventListener('click',()=>{
 menuPlein.querySelectorAll('a').forEach(a=>a.addEventListener('click',fermerMenu));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menuPlein.hidden){fermerMenu();menuBtn.focus()}});
 document.getElementById('footer-site').innerHTML=footerSite();
+document.getElementById('footer-cookies').addEventListener('click',()=>afficherBandeauConsentement(true));
 addEventListener('hashchange',route);route();
 
 /* Bascule mode sombre / clair, choix mémorisé */
@@ -388,7 +389,7 @@ function enregistrerConsentement(choix){
   document.getElementById('bandeau-consentement')?.remove();
 }
 function afficherBandeauConsentement(force=false){
-  if(document.getElementById('bandeau-consentement'))return;
+  document.getElementById('bandeau-consentement')?.remove();
   if(!force&&choixConsentement())return;
   const bandeau=document.createElement('section');
   bandeau.id='bandeau-consentement';
@@ -396,6 +397,7 @@ function afficherBandeauConsentement(force=false){
   bandeau.setAttribute('role','region');
   bandeau.setAttribute('aria-label','Cookies et confidentialité');
   bandeau.setAttribute('aria-describedby','texte-consentement');
+  bandeau.tabIndex=-1;
   bandeau.innerHTML=`
     <h2>Cookies et confidentialité</h2>
     <p id="texte-consentement">Ce site n’utilise aucun cookie de suivi ou de publicité. Avec ton accord, il mémorise seulement ton choix de thème clair ou sombre dans ton navigateur. Ton choix d’accepter ou de refuser est lui aussi mémorisé pour ne pas te le redemander. Le formulaire de contact ne collecte ni n’envoie de données depuis ce site : il prépare un e-mail dans ton application de messagerie. <a href="#/mentions-legales">Mentions légales et confidentialité</a></p>
@@ -407,5 +409,6 @@ function afficherBandeauConsentement(force=false){
     bouton.addEventListener('click',()=>enregistrerConsentement(bouton.dataset.consentement));
   });
   document.body.appendChild(bandeau);
+  if(force)bandeau.focus({preventScroll:true});
 }
 afficherBandeauConsentement();

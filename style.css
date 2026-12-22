@@ -520,3 +520,7 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 .btn-consentement:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:640px){.bandeau-consentement{right:12px;bottom:12px;width:min(320px,calc(100% - 24px));max-height:calc(100svh - 24px);padding:14px}.bandeau-consentement h2{font-size:18px}.bandeau-consentement p{font-size:12.5px}.consentement-actions{gap:8px}.consentement-actions button{padding-inline:6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.bandeau-consentement{scroll-behavior:auto}}
+.footer-cookies{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.footer-cookies:hover{color:var(--accent)}
+.footer-cookies:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bandeau-consentement:focus{outline:3px solid #FFFDFA;outline-offset:3px}
