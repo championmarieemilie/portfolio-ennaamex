@@ -1,7 +1,7 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const VERSION_VISUELS='20261222-1616-footer-unique';
+const VERSION_VISUELS='20261222-1630-sans-dernier-projet';
 const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
 const scriptsVisuels={};
 function chargerVisuels(type,slug){
@@ -46,13 +46,12 @@ const dossierApple=(href,label,items=[])=>`<span class="dossier-wrap">
   <a class="dossier-apple" href="${href}" aria-label="Ouvrir ${label}${items.length?' : '+items.map(i=>i.titre).join(', '):''}" aria-haspopup="true">
   <span class="folder-icon" aria-hidden="true"><span class="folder-tab"></span><span class="folder-body"></span></span>
   <span class="folder-label">${label}</span></a>
-  ${apercuProjets(label,items)}</span>`;
+  ${items.length?apercuProjets(label,items):''}</span>`;
 const itemsCategorie=slug=>projetsDe(slug).map(pr=>({titre:pr.titre,image:couverture(pr)}));
 function pageHome(){
   main.innerHTML=`
     <section class="ouverture croquis apparait" aria-label="Accueil Ennaamex">
       <nav class="dossiers-gauche" aria-label="Dossiers projets">
-        ${dossierApple('#/projet/'+PROJETS[0].slug,'Dernier projet',[{titre:PROJETS[0].titre,image:couverture(PROJETS[0])}])}
         ${dossierApple('#/categorie/web','Web',itemsCategorie('web'))}
         ${dossierApple('#/categorie/print','Print',itemsCategorie('print'))}
         ${dossierApple('#/a-propos','Identité visuelle',[{titre:'Salamandre pointillée',image:'salamandre'},{titre:'ÉPINE — LYRA',image:'epineGatefold'},{titre:'Saint-Gervais Mont Blanc',image:'saintGervais'}])}
