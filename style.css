@@ -504,3 +504,17 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 .dossiers-gauche{gap:34px}
 @media(max-width:900px){.dossiers-gauche{grid-template-columns:repeat(3,minmax(0,1fr));width:min(560px,100%);gap:16px}}
 @media(max-width:640px){.dossiers-gauche{grid-template-columns:repeat(3,minmax(0,1fr));width:min(420px,100%);gap:18px 12px}.folder-icon{width:min(80px,100%)}}
+
+
+/* Bandeau cookies et confidentialité */
+.bandeau-consentement{position:fixed;z-index:1200;left:24px;right:24px;bottom:24px;width:min(680px,calc(100% - 48px));margin-inline:auto;padding:22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px var(--shadow);font-family:"Sora",system-ui,sans-serif}
+.bandeau-consentement h2{font-family:"Clash Display",system-ui,sans-serif;font-size:24px;line-height:1.15;margin:0 0 10px}
+.bandeau-consentement p{font-size:15px;line-height:1.6;margin:0;color:var(--gray)}
+.bandeau-consentement a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.consentement-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.consentement-actions button,.btn-consentement{min-height:48px;padding:12px 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-family:"Geist Mono",ui-monospace,monospace;font-size:15px;cursor:pointer}
+.consentement-actions button:hover,.btn-consentement:hover{background:var(--ink);color:var(--bg)}
+.consentement-actions button:focus-visible,.btn-consentement:focus-visible,.bandeau-consentement a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-consentement{margin:4px 0 8px}
+@media(max-width:640px){.bandeau-consentement{left:14px;right:14px;bottom:14px;width:calc(100% - 28px);padding:18px}.bandeau-consentement h2{font-size:21px}.bandeau-consentement p{font-size:14px}.consentement-actions{gap:10px}.consentement-actions button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.bandeau-consentement{scroll-behavior:auto}}

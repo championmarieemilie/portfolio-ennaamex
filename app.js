@@ -1,7 +1,7 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const VERSION_VISUELS='20261222-1630-sans-dernier-projet';
+const VERSION_VISUELS='20261222-1655-cookie';
 const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
 const scriptsVisuels={};
 function chargerVisuels(type,slug){
@@ -275,7 +275,7 @@ function pageContact(){
       <label>Budget<select name="budget"><option>À définir</option><option>Moins de 500 €</option><option>500 – 1 500 €</option><option>Plus de 1 500 €</option></select></label>
       <label>Détails du projet<textarea name="details" required></textarea></label>
       <button class="envoyer" type="submit">Envoyer le message ↗</button>
-      <p style="color:var(--gray);font-size:15px">Réponse sous 2 jours ouvrés en général. Le formulaire ouvre ton application e-mail.</p>
+      <p style="color:var(--gray);font-size:15px">Réponse sous 2 jours ouvrés en général. Ce formulaire ne collecte ni n’envoie de données depuis le site : il prépare un e-mail dans ton application de messagerie, et rien n’est transmis tant que tu ne l’envoies pas toi-même.</p>
     </form>
   </div>`);
   document.getElementById('form-contact').addEventListener('submit',e=>{
@@ -292,10 +292,14 @@ function pageMentions(){
       <p><strong>Éditrice du site :</strong> Marie-Emilie Champion (Ennaamex), Brand Content Manager et graphiste.</p>
       <p><strong>Hébergement :</strong> GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
       <p><strong>Propriété intellectuelle :</strong> l'ensemble des visuels, textes et créations présentés sur ce site sont la propriété d'Ennaamex, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
-      <p><strong>Données personnelles :</strong> ce site ne dépose pas de cookies de suivi. Le formulaire de contact ouvre votre application e-mail ; aucune donnée n'est collectée par le site.</p>
+      <p><strong>Cookies et confidentialité :</strong> ce site n’utilise aucun cookie de suivi, de publicité ou de mesure d’audience, et aucun outil de suivi tiers. Il utilise seulement le stockage local de votre navigateur pour mémoriser votre choix d’accepter ou de refuser, afin de ne pas vous le redemander. Si vous acceptez, il mémorise aussi votre préférence de thème clair ou sombre ; si vous refusez, ce thème n’est pas mémorisé. Ces informations restent dans votre navigateur jusqu’à ce que vous modifiiez votre choix ou effaciez les données du site.</p>
+      <p><button class="btn-consentement" id="modifier-consentement" type="button">Modifier mon choix cookies</button></p>
+      <p><strong>Formulaire de contact :</strong> les informations saisies (nom, e-mail, service recherché, budget et détails du projet) servent uniquement à préparer un e-mail dans votre application de messagerie. Le site ne les reçoit pas, ne les stocke pas et ne les transmet pas. Elles ne sont envoyées que si vous envoyez vous-même cet e-mail depuis votre application.</p>
+      <p><strong>Données techniques :</strong> l’hébergeur GitHub Pages peut traiter les données techniques nécessaires à l’affichage et à la sécurité du site, selon sa propre politique de confidentialité.</p>
       <p><em>À compléter : adresse e-mail de contact et, le cas échéant, numéro SIRET.</em></p>
     </div>
   </div>`);
+  document.getElementById('modifier-consentement').addEventListener('click',()=>afficherBandeauConsentement(true));
 }
 function page404(){
   main.innerHTML=layout(`<div class="wrap centre">
@@ -360,5 +364,48 @@ appliquerTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
 themeBtn.addEventListener('click',()=>{
   const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
   appliquerTheme(t);
-  try{localStorage.setItem('ennaamex-theme',t)}catch(e){}
+  try{if(localStorage.getItem('ennaamex-consentement')==='accepte')localStorage.setItem('ennaamex-theme',t)}catch(e){}
 });
+
+
+/* Bandeau cookies et confidentialité : aucun suivi, avant comme après le choix.
+   Le seul stockage local est le choix lui-même, plus le thème si accepté. */
+const CLE_CONSENTEMENT='ennaamex-consentement';
+function choixConsentement(){
+  try{const choix=localStorage.getItem(CLE_CONSENTEMENT);return choix==='accepte'||choix==='refuse'?choix:null}catch(e){return null}
+}
+function enregistrerConsentement(choix){
+  try{
+    localStorage.setItem(CLE_CONSENTEMENT,choix);
+    if(choix==='accepte'){
+      const theme=localStorage.getItem('ennaamex-theme');
+      if(theme==='dark'||theme==='light')appliquerTheme(theme);
+      else localStorage.setItem('ennaamex-theme',document.documentElement.dataset.theme);
+    }else{
+      localStorage.removeItem('ennaamex-theme');
+    }
+  }catch(e){}
+  document.getElementById('bandeau-consentement')?.remove();
+}
+function afficherBandeauConsentement(force=false){
+  if(document.getElementById('bandeau-consentement'))return;
+  if(!force&&choixConsentement())return;
+  const bandeau=document.createElement('section');
+  bandeau.id='bandeau-consentement';
+  bandeau.className='bandeau-consentement';
+  bandeau.setAttribute('role','region');
+  bandeau.setAttribute('aria-label','Cookies et confidentialité');
+  bandeau.setAttribute('aria-describedby','texte-consentement');
+  bandeau.innerHTML=`
+    <h2>Cookies et confidentialité</h2>
+    <p id="texte-consentement">Ce site n’utilise aucun cookie de suivi ou de publicité. Avec ton accord, il mémorise seulement ton choix de thème clair ou sombre dans ton navigateur. Ton choix d’accepter ou de refuser est lui aussi mémorisé pour ne pas te le redemander. Le formulaire de contact ne collecte ni n’envoie de données depuis ce site : il prépare un e-mail dans ton application de messagerie. <a href="#/mentions-legales">Mentions légales et confidentialité</a></p>
+    <div class="consentement-actions">
+      <button type="button" data-consentement="refuse">Refuser</button>
+      <button type="button" data-consentement="accepte">Accepter</button>
+    </div>`;
+  bandeau.querySelectorAll('[data-consentement]').forEach(bouton=>{
+    bouton.addEventListener('click',()=>enregistrerConsentement(bouton.dataset.consentement));
+  });
+  document.body.appendChild(bandeau);
+}
+afficherBandeauConsentement();
