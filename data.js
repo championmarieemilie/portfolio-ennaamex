@@ -45,7 +45,77 @@ window.PROJETS = [
       {image:"mamaCarteCle", legende:"Carte-clé de chambre"},
       {image:"mamaPorteCle", legende:"Porte-clé souvenir"},
       {image:"mamaShelter", legende:"Blason vectoriel"}
-    ]}
+    ]},
+  { slug:"rega", titre:"Rega", contexte:"Cours", apercu:true,
+    categories:["web"],
+    description:"Projet fil rouge : Rega, exposition visuelle immersive et saisonnière réunissant photographes, vidéastes et graphistes autour d'un thème unique. Identité, charte graphique, page d'accueil et affiche de la première édition, pensée pour ceux qui créent dans l'ombre et méritent d'être vus.",
+    visuels:[
+      {image:"regaAffiche", legende:"Affiche Exposition Artistique Vol. 1"},
+      {image:"regaAccueil", legende:"Page d'accueil du site Rega"},
+      {image:"regaRue", legende:"Affiche en situation dans la rue"},
+      {image:"regaCharte", legende:"Charte graphique, couverture"},
+      {image:"regaLogo", legende:"Charte graphique, logo Rega"}
+    ]},
+  { slug:"triple-gem", titre:"Triple Gem", contexte:"Cours", apercu:true,
+    categories:["web"],
+    description:"Site pour une association, présenté en mockups ordinateur et téléphone : page d'accueil et pages de contenu.",
+    visuels:[
+      {image:"tripleGem1", legende:"Mockup ordinateur, page d'accueil"},
+      {image:"tripleGem2", legende:"Mockup ordinateur, page de contenu"},
+      {image:"tripleGemTel", legende:"Mockup téléphone"}
+    ]},
+  { slug:"splash-slurp", titre:"Splash & Slurp", contexte:"Cours", apercu:true,
+    categories:["web","playground"],
+    description:"Game jam, jeu de plateforme et de puzzle 2D en pixel art : deux grenouilles aux pouvoirs opposés traversent des biomes déréglés par le climat, coopèrent et rétablissent l'équilibre pour retrouver leur maison. Assets pixel art des mondes glace, jungle et sable.",
+    visuels:[
+      {image:"splashCover", legende:"Écran titre Splash & Slurp"},
+      {image:"splashPerso", legende:"Personnages, Splash et Slurp"},
+      {image:"splashBiomes", legende:"Biomes, glace, désert et jungle"},
+      {image:"splashGameplay", legende:"Gameplay et mécaniques"}
+    ]},
+  { slug:"ombruk-studio", titre:"Ombruk Studio", contexte:"Cours", apercu:true,
+    categories:["web"],
+    description:"Stratégie éditoriale et identité visuelle pour Ombruk Studio, « Redonner vie à l'essentiel » : meubles anciens restaurés à la main dans un esprit scandinave, plateforme de marque, logo au k dessiné comme une chaise et univers visuel naturel et épuré. Travail de groupe.",
+    visuels:[
+      {image:"ombrukCover", legende:"Dossier stratégie éditoriale, couverture"},
+      {image:"ombrukLogo", legende:"Nom et logo Ombruk Studio"},
+      {image:"ombrukUnivers", legende:"Univers visuel, couleurs et typographies"}
+    ]},
+  { slug:"ethereal", titre:"Ethereal", contexte:"Personnel", apercu:true,
+    categories:["web","photographie"],
+    description:"Série personnelle née d'une randonnée au col du Pré Vernet, quand la première neige transforme la montagne : photographies de lac et de forêt enneigés, déclinées en édition et en identité, explorer quand la nature s'impose sans bruit.",
+    visuels:[
+      {image:"ethereal1", legende:"Ethereal, lac et montagne sous la brume"},
+      {image:"ethereal5", legende:"Édition Ethereal, couverture et pages"},
+      {image:"ethereal6", legende:"Palette et déclinaisons du logo"},
+      {image:"ethereal2", legende:"Forêt enneigée"},
+      {image:"ethereal3", legende:"Sentier dans la neige"},
+      {image:"ethereal4", legende:"Sous-bois enneigé"}
+    ]},
+  { slug:"horse", titre:"Horse", contexte:"Personnel", apercu:true,
+    categories:["web"],
+    description:"Visuel personnel, cadre ornemental et lettrage Horse autour d'une forme en trame.",
+    visuels:[{image:"horse", legende:"Horse, visuel personnel"}]},
+  { slug:"passion-de-lame", titre:"Passion de l'âme", contexte:"Personnel", apercu:true,
+    categories:["web"],
+    description:"Affiche personnelle « Passion de l'âme, l'amour c'est toi et moi », bouches en trame rouge et bleue.",
+    visuels:[{image:"passionDame", legende:"Passion de l'âme, affiche"}]},
+  { slug:"stars", titre:"Journey into the world of Stars", contexte:"Personnel", apercu:true,
+    categories:["web"],
+    description:"Affiche personnelle, étoile en contour et typographie rouge et rose sur fond sombre.",
+    visuels:[{image:"stars", legende:"Journey into the world of Stars"}]},
+  { slug:"laylow-trinity", titre:"Laylow — Trinity", contexte:"Personnel", apercu:true,
+    categories:["web","playground"],
+    description:"Expérimentation personnelle autour de Trinity de Laylow, formes ondulées blanches et vertes sur fond noir.",
+    visuels:[{image:"laylow", legende:"Laylow Trinity, expérimentation"}]},
+  { slug:"sch", titre:"SCH", contexte:"Personnel", apercu:true,
+    categories:["web","photographie"],
+    description:"Photographie retravaillée, portrait en rouge et noir, lettrage SCH.",
+    visuels:[{image:"sch", legende:"SCH, photo retravaillée"}]},
+  { slug:"xt4", titre:"XT-4", contexte:"Personnel", apercu:true,
+    categories:["web","photographie"],
+    description:"Photographie retravaillée, chaussure en mouvement et lettrage XT-4 en volume.",
+    visuels:[{image:"xt4", legende:"XT-4, photo retravaillée"}]}
 ];
 
 window.CATEGORIES = [
