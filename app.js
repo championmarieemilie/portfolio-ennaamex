@@ -1,7 +1,7 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const VERSION_VISUELS='20261222-1655-cookie';
+const VERSION_VISUELS='20261222-1727-cookie-petit';
 const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
 const scriptsVisuels={};
 function chargerVisuels(type,slug){
