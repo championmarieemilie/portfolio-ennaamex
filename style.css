@@ -498,3 +498,7 @@ body.visionneuse-ouverte{overflow:hidden}
 body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,.qui-je-suis .presentation,.rea-vide,input,select,textarea{font-family:"Sora","Helvetica Neue",Helvetica,Arial,sans-serif}
 .qui-je-suis .presentation{font-weight:400;letter-spacing:-.01em}
 .qui-je-suis .role{font-weight:400}
+
+/* Description des pages projet alignée à droite (22/12/2026) */
+.projet-entete .soustitre{text-align:right;margin-left:auto;line-height:1.6}
+@media(max-width:640px){.projet-entete .soustitre{max-width:100%;font-size:15px;line-height:1.65}}
