@@ -22,10 +22,11 @@ window.PROJETS = [
     ]},
   { slug:"saint-gervais-mont-blanc", titre:"Saint-Gervais Mont Blanc", contexte:"À confirmer", apercu:true, preferes:true,
     categories:["print"],
-    description:"Packaging du Baume Relipidant Apaisant 50 ml : étui à fenêtre transparente et tube pompe, mockups studio fond vert forêt.",
+    description:"Packaging du Baume Relipidant Apaisant 50 ml : étui à fenêtre transparente et tube pompe, mockups studio fond vert forêt et fond clair.",
     visuels:[
       {image:"saintGervais", legende:"Mockup studio fond vert forêt, tube et étui à fenêtre transparente"},
-      {image:"saintGervaisAlt", legende:"Tube visible dans l'étui, à travers la fenêtre transparente"}
+      {image:"saintGervaisAlt", legende:"Tube visible dans l'étui, à travers la fenêtre transparente"},
+      {image:"saintGervaisClair", legende:"Mockup studio fond clair, tube et étui fermé"}
     ]},
   { slug:"workshop-typo-cadavre-exquis", titre:"Workshop typo — cadavre exquis", contexte:"À confirmer", apercu:true,
     categories:["print"],
