@@ -1,7 +1,7 @@
 /* Rendu des pages — organisation reprise de la template Foldex d'Ennaamex,
    contenu adapté. Pour modifier les projets, voir data.js. */
 const main=document.getElementById('contenu');
-const VERSION_VISUELS='20261222-1827-drive-web';
+const VERSION_VISUELS='20261223-cadrage-plein';
 const img=k=>(window.IMAGES&&window.IMAGES[k])||(window.IMAGES_PROJETS&&window.IMAGES_PROJETS[k])||'';
 const scriptsVisuels={};
 function chargerVisuels(type,slug){
@@ -92,7 +92,7 @@ function grilleProjets(projets){
     const cats=pr.categories.map(slug=>CATEGORIES.find(c=>c.slug===slug)?.titre).filter(Boolean).join(' · ');
     const meta=[cats,pr.contexte!=='À confirmer'?pr.contexte:''].filter(Boolean).join(' — ');
     return `<a class="rea-carte apparait" style="animation-delay:${i*.07}s" href="#/projet/${pr.slug}" aria-label="Ouvrir le projet ${pr.titre}">
-      <span class="rea-image"><img draggable="false" src="${img(couverture(pr))}" alt="${pr.titre}" loading="lazy"></span>
+      <span class="rea-image"><img draggable="false" data-image="${couverture(pr)}" src="${img(couverture(pr))}" alt="${pr.titre}" loading="lazy"></span>
       <span class="rea-titre">${pr.titre}</span>
       ${meta?`<span class="rea-meta">${meta}</span>`:''}
     </a>`}).join('')}</div>`;

@@ -437,7 +437,8 @@ html[data-theme="dark"] .mockup-manquant{background:#3a2d08;color:#f2d38a}
 .rea-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:52px 36px}
 .rea-carte{display:block;min-width:0}
 .rea-image{display:block;overflow:hidden;border-radius:14px;background:var(--surface)}
-.rea-image img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+.rea-image img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+.rea-image img[data-image="ombrukCover"]{object-position:left center}
 .rea-carte:hover .rea-image img,.rea-carte:focus-visible .rea-image img{transform:scale(1.045)}
 .rea-titre{display:block;font-family:"Clash Display","Sora",sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em;margin:16px 0 4px;transition:color .3s ease}
 .rea-carte:hover .rea-titre{color:var(--accent)}
@@ -489,13 +490,17 @@ body,p,.intro,.soustitre,.texte p,.carte p,.contexte-carte p,.qui-je-suis .role,
 .projet-entete .soustitre{max-width:none;width:100%;text-align:right;margin-left:0;line-height:1.6}
 @media(max-width:640px){.projet-entete .soustitre{font-size:15px;line-height:1.65}}
 
-/* Galerie projet : échelle respectée, aucun recadrage (22/12/2026)
+/* Galerie projet : images même taille, pleines et bien cadrées (23/12/2026)
    Cadre portrait commun 3/4, même hauteur pour tous les visuels ;
-   l'image entière tient dedans à son ratio natif (contain). */
+   l'image remplit le cadre (cover), sans bandes blanches.
+   L'image entière reste visible au clic dans la visionneuse (contain). */
 .galerie-projet{align-items:start}
 .galerie-projet figure{min-width:0}
 .galerie-projet .galerie-ouvrir{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:var(--surface);border:4px solid var(--surface);box-shadow:0 8px 24px var(--shadow)}
-.galerie-projet img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:10px;box-shadow:none;background:transparent}
+.galerie-projet img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;border:0;border-radius:10px;box-shadow:none;background:transparent}
+.galerie-projet img[data-image="ombrukCover"],.galerie-projet img[data-image="ombrukUnivers"]{object-position:left center}
+.galerie-projet img[data-image="ethereal6"]{object-position:right center}
+.galerie-projet img[data-image="regaAccueil"]{object-position:center top}
 .galerie-projet .galerie-ouvrir:hover img,.galerie-projet .galerie-ouvrir:focus-visible img{transform:none}
 @media(max-width:560px){.galerie-projet .galerie-ouvrir{aspect-ratio:3/4}}
 
